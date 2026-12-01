@@ -398,6 +398,13 @@ function initSubpage() {
 
     const data = RAETSEL_DATA[tag];
 
+    // Dynamisches Favicon mit der aktuellen Tageszahl setzen
+    const favicon = document.getElementById("dynamic-favicon");
+    if (favicon) {
+    favicon.href = `data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f4e3d'/><text x='50' y='72' font-family='sans-serif' font-weight='bold' font-size='58' fill='white' text-anchor='middle'>${tag}</text></svg>`;
+    }
+
+
     if (!data) {
         console.error(`Keine Rätseldaten für Tag ${tag} gefunden.`);
         window.location.href = "../index.html";
