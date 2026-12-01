@@ -375,7 +375,7 @@ function renderCalendarGrid() {
                 return;
             }
 
-            window.location.href = `subpages/subpage.html?tag=${day}`;
+            window.location.href = `/adventskalender/subpages/subpage.html?tag=${day}`;
         });
 
         grid.appendChild(door);
