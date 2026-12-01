@@ -23,11 +23,12 @@ const INTRO_TEXT = {
   title: "Willkommen im digitalen Adventskalender!",
   body: `
     <p>Schön, dass ihr den Weg zur Website gefunden habt!</p>
-    <p>Jeden Tag wird es ab jetzt ein Aufgabe geben. Ein Rätsel, eine Knobelaufgabe oder sogar eine Challenge? Ihr werdet es noch früh genug sehen!</p>
-    <p>Doch als erstes wundert ihr euch sicher, was es mit diesm seltsmen Apparat vor euch auf sich hat. Keine Sorge, das findet ihr schon raus.</p>
-    <p><strong>Kleiner Tipp:</strong><br>
-    <p>⏻→🔵; ⏻→🔵⚪; 🔢→ ⏯ →🟢╱🔴</p>
-    <br>
+    <p>Jeden Tag wird es ab jetzt eine Aufgabe geben. Ein Rätsel, eine Knobelaufgabe oder sogar eine Challenge? Ihr werdet es noch früh genug sehen!</p>
+    <p>Doch als erstes wundert ihr euch sicher, was es mit diesem seltsamen Apparat vor euch auf sich hat. Keine Sorge, das findet ihr schon raus.</p>
+    <div style="background:#faf6f0; border:1px solid #e6dfd5; border-radius:12px; padding:12px; margin:14px 0; text-align:center;">
+      <strong>Kleiner Tipp:</strong><br>
+      <span style="font-size:1.15rem; letter-spacing:1px;">⏻ → 🔵 &nbsp;|&nbsp; ⏻ → 🔵⚪ &nbsp;|&nbsp; 🔢 → ⏯ → 🟢╱🔴</span>
+    </div>
     <p><strong>Das Taler-System:</strong><br>
     Für jedes gelöste Rätsel bekommt ihr <strong>100 Taler</strong>.<br>
     • Braucht ihr einen <strong>Hinweis</strong>, kostet euch das <strong>30 Taler</strong>.<br>
@@ -35,6 +36,7 @@ const INTRO_TEXT = {
     <p>Viel Spaß beim Rätseln und eine schöne Adventszeit!</p>
   `
 };
+
 
 // Alle 24 Türchen (Tag 1 als Beispiel ausgefüllt, Tag 2-24 als Vorlage)
 const RAETSEL_DATA = {
@@ -55,7 +57,10 @@ const RAETSEL_DATA = {
     question: "Hier steht die Aufgabenstellung für Tag 2.",
     image: "", // z. B. "res/img/02/bild.png" oder leer "" lassen, wenn kein Bild angezeigt werden soll
     hint: "Das ist der Hinweis für Tag 2.",
-    solutionText: "Hier steht der ausführliche Lösungsweg für Tag 2.",
+    solutionText: `9.876 - 3.456 = 6.420
+    6.420 : 6 = 1.070
+    1.070 * 4 = 4.280
+    4.280 + 549 = 4.829`,
     code: "0000"
   }
 };

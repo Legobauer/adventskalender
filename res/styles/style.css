@@ -635,16 +635,16 @@ button:disabled {
 }
 
 .modal-card {
-    background: var(--bg-card);
-
-    border-radius: 20px;
-    max-width: 500px;
-    width: 100%;
-
-    padding: 28px;
-
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  background: var(--bg-card);
+  border-radius: 20px;
+  max-width: 540px;
+  width: 100%;
+  max-height: 85vh;       /* Maximal 85% der Bildschirmhöhe */
+  overflow-y: auto;       /* Scrollbar innerhalb des Pop-ups, falls der Text länger ist */
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
+
 
 .modal-card h2 {
     color: var(--green-dark);
@@ -724,4 +724,11 @@ button:disabled {
     to {
         opacity: 1;
     }
+}
+
+
+.puzzle-intro,
+.puzzle-question,
+.reveal-box p {
+  white-space: pre-line;
 }
