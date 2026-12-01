@@ -35,14 +35,14 @@ const INTRO_TEXT = {
 // Alle 24 Türchen (Tag 1 als Beispiel ausgefüllt, Tag 2-24 als Vorlage)
 const RAETSEL_DATA = {
   1: {
-    topic: "Mathematik & Logik",
-    title: "Die weihnachtliche Kettenaufgabe",
-    intro: "Zum Aufwärmen starten wir heute mit einer kleinen Rechenaufgabe für eure grauen Zellen. Nehmt euch gerne Zettel und Stift zur Hand!",
-    question: "Starte mit der Anzahl der Türchen eines Adventskalenders. Multipliziere diese Zahl mit 50. Addiere nun die Anzahl der Kerzen auf einem Adventskranz mal 10. Ziehe danach 6 ab. Welche 4-stellige Zahl kommt heraus?",
-    image: "res/img/01/aufgabe.jpg", // Pfad relativ zum Ordner 'subpages/' (leer lassen "", falls kein Bild)
-    hint: "Ein Adventskalender hat 24 Türchen und ein Adventskranz hat 4 Kerzen. Rechne Schritt für Schritt von links nach rechts.",
-    solutionText: "24 × 50 = 1.200. Dazu kommen 4 × 10 = 40, ergibt 1.240. Minus 6 ergibt genau 1.234.",
-    code: "1234"
+    topic: "Mathe",
+    title: "Knifflige Weihnachten",
+    intro: "Wir starten erstmal leicht mit einer kleinen Kettenaufgabe.",
+    question: "(((9876-3456):6)*4)+549",
+    image: "res/img/01/01.png", // Pfad relativ zum Ordner 'subpages/' (leer lassen "", falls kein Bild)
+    hint: "Wenn ihr es nicht im Kopf schafft, dürft ihr jetzt doch den Taschenrechner herausholen.",
+    solutionText: "9.876 - 3.456 = 6.420 <br> 6.420 : 6 = 1.070 <br> 1.070 * 4 = 4.280 <br> 4.280 + 549 = 4.829",
+    code: "4829"
   },
   2: {
     topic: "Tagesthema 2",
