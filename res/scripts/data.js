@@ -27,7 +27,7 @@ const INTRO_TEXT = {
     <p>Doch als erstes wundert ihr euch sicher, was es mit diesem seltsamen Apparat vor euch auf sich hat. Keine Sorge, das findet ihr schon raus.</p>
     <div style="background:#faf6f0; border:1px solid #e6dfd5; border-radius:12px; padding:12px; margin:14px 0; text-align:center;">
       <strong>Kleiner Tipp:</strong><br>
-      <span style="font-size:1.15rem; letter-spacing:1px;">⏻ → 🔵 &nbsp;|&nbsp; ⏻ → 🔵⚪ &nbsp;|&nbsp; 🔢 → ⏯ → 🟢╱🔴</span>
+      <span style="font-size:1.15rem; letter-spacing:1px;">⏼ ➡︎ 🔵 &nbsp;|&nbsp; ⏼ ➡︎ 🔵⚪ &nbsp;|&nbsp; 🔢 ➡︎ ⏯ ➡︎ 🟢╱🔴</span>
     </div>
     <p><strong>Das Taler-System:</strong><br>
     Für jedes gelöste Rätsel bekommt ihr <strong>100 Taler</strong>.<br>
@@ -51,17 +51,24 @@ const RAETSEL_DATA = {
     code: "4829"
   },
   2: {
-    topic: "Tagesthema 2",
-    title: "Titel für Tag 2",
-    intro: "Kleiner Einleitungstext für Tag 2...",
-    question: "Hier steht die Aufgabenstellung für Tag 2.",
-    image: "", // z. B. "res/img/02/bild.png" oder leer "" lassen, wenn kein Bild angezeigt werden soll
-    hint: "Das ist der Hinweis für Tag 2.",
-    solutionText: `9.876 - 3.456 = 6.420
-    6.420 : 6 = 1.070
-    1.070 * 4 = 4.280
-    4.280 + 549 = 4.829`,
-    code: "0000"
+    topic: "Logik",
+    title: "Komplizierte Vergangenheit",
+    intro: "Und weiter geht die wilde Fahrt! Rätsel 2 eilt gleich herbei!",
+    question: "👵i🧓i 📅 + √4",
+    image: "",
+    hint: "Geburtsdatum",
+    solutionText: `Omi & Omis Geburtsdatum + 2 = 1953`,
+    code: "1953"
+  },
+  3: { /*3D Druck vorher anschmeißen! */
+    topic: "Sprachen",
+    title: "Am Ende des Lateins",
+    intro: "Das heutige Rätsel könnte auch ein Vokabeltest sein! Und das in dreifacher hinsicht.",
+    question: "tribus dimensionibus altus",
+    image: "",
+    hint: "🪜 🧊🖨️",
+    solutionText: `Auf dem Dachboden im 3D Drucker`,
+    code: "Ein bisschen Bewegung ist immer gut. Schaut doch einfach selbst nach!"
   }
 };
 
@@ -72,8 +79,8 @@ for (let tag = 3; tag <= 24; tag++) {
   RAETSEL_DATA[tag] = {
     topic: `Advents-Thema Tag ${tag}`,
     title: `Rätsel Nummer ${tag}`,
-    intro: `Willkommen bei Türchen Nummer ${tag}! Mach es dir gemütlich und lies dir die Aufgabe genau durch.`,
-    question: `Hier folgt noch deine Rätsel-Aufgabe für den ${tag}. Dezember.`,
+    intro: `Willkommen bei Türchen Nummer ${tag}! Macht es euch gemütlich und lest euch die Aufgabe genau durch.`,
+    question: `Eure Rätsel-Aufgabe für den ${tag}. Dezember.`,
     image: "", // Falls vorhanden z. B. `res/img/${padded}/aufgabe.jpg`
     hint: `Ein kleiner Tipp für Tag ${tag}: Schau genau hin!`,
     solutionText: `Der Lösungsweg für Tag ${tag} führt direkt zum Zielcode.`,
