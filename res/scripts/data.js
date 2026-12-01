@@ -20,15 +20,19 @@ const CONFIG = {
 // Einleitungstext für das Willkommens-Pop-up auf der Startseite
 // (Du kannst hier auch HTML-Tags wie <br> oder <strong> nutzen)
 const INTRO_TEXT = {
-  title: "Willkommen zu eurem digitalen Adventskalender!",
+  title: "Willkommen im digitalen Adventskalender!",
   body: `
-    <p>Schön, dass ihr da seid! Hinter jedem der 24 Türchen verbirgt sich ein kleines Rätsel.</p>
-    <p>Die Lösung jedes Rätsels ist immer ein <strong>4-stelliger Zahlencode</strong>, mit dem ihr euer echtes Türchen am Kalender öffnen könnt.</p>
-    <p><strong>So funktionieren die Taler:</strong><br>
+    <p>Schön, dass ihr den Weg zur Website gefunden habt!</p>
+    <p>Jeden Tag wird es ab jetzt ein Aufgabe geben. Ein Rätsel, eine Knobelaufgabe oder sogar eine Challenge? Ihr werdet es noch früh genug sehen!</p>
+    <p>Doch als erstes wundert ihr euch sicher, was es mit diesm seltsmen Apparat vor euch auf sich hat. Keine Sorge, das findet ihr schon raus.</p>
+    <p><strong>Kleiner Tipp:</strong><br>
+    <p>⏻→🔵; ⏻→🔵⚪; 🔢→ ⏯ →🟢╱🔴</p>
+    <br>
+    <p><strong>Das Taler-System:</strong><br>
     Für jedes gelöste Rätsel bekommt ihr <strong>100 Taler</strong>.<br>
     • Braucht ihr einen <strong>Hinweis</strong>, kostet euch das <strong>30 Taler</strong>.<br>
     • Lasst ihr euch die <strong>komplette Lösung</strong> anzeigen, kostet das weitere <strong>70 Taler</strong>.</p>
-    <p>Viel Spaß beim Knobeln und eine schöne Adventszeit!</p>
+    <p>Viel Spaß beim Rätseln und eine schöne Adventszeit!</p>
   `
 };
 
@@ -37,11 +41,11 @@ const RAETSEL_DATA = {
   1: {
     topic: "Mathe",
     title: "Knifflige Weihnachten",
-    intro: "Wir starten erstmal leicht mit einer kleinen Kettenaufgabe.",
+    intro: "Wir starten erstmal leicht mit einer kleinen Kettenaufgabe. Viel Spaß!",
     question: "(((9876-3456):6)*4)+549",
     image: "res/img/01/01.png", // Pfad relativ zum Ordner 'subpages/' (leer lassen "", falls kein Bild)
     hint: "Wenn ihr es nicht im Kopf schafft, dürft ihr jetzt doch den Taschenrechner herausholen.",
-    solutionText: "9.876 - 3.456 = 6.420 <br> 6.420 : 6 = 1.070 <br> 1.070 * 4 = 4.280 <br> 4.280 + 549 = 4.829",
+    solutionText: "9.876 - 3.456 = 6.420 | 6.420 : 6 = 1.070 | 1.070 * 4 = 4.280 | 4.280 + 549 = 4.829",
     code: "4829"
   },
   2: {
