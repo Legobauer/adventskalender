@@ -72,18 +72,21 @@ const RAETSEL_DATA = {
   }
 };
 
-// Automatischer Platzhalter-Generator für Tage 3 bis 24, damit beim Testen nichts crasht
-// (Sobald du einen Tag oben in RAETSEL_DATA einträgst, wird dieser Platzhalter automatisch überschrieben)
-for (let tag = 3; tag <= 24; tag++) {
-  const padded = String(tag).padStart(2, "0");
-  RAETSEL_DATA[tag] = {
-    topic: `Advents-Thema Tag ${tag}`,
-    title: `Rätsel Nummer ${tag}`,
-    intro: `Willkommen bei Türchen Nummer ${tag}! Macht es euch gemütlich und lest euch die Aufgabe genau durch.`,
-    question: `Eure Rätsel-Aufgabe für den ${tag}. Dezember.`,
-    image: "", // Falls vorhanden z. B. `res/img/${padded}/aufgabe.jpg`
-    hint: `Ein kleiner Tipp für Tag ${tag}: Schau genau hin!`,
-    solutionText: `Der Lösungsweg für Tag ${tag} führt direkt zum Zielcode.`,
-    code: `${padded}${padded}`
-  };
+// Automatischer Platzhalter-Generator für uneingetragene Tage
+// Automatischer Platzhalter nur für Tage, die oben noch nicht eingetragen sind
+for (let tag = 1; tag <= 24; tag++) {
+  if (!RAETSEL_DATA[tag]) {
+    const padded = String(tag).padStart(2, "0");
+    RAETSEL_DATA[tag] = {
+      topic: `Advents-Thema Tag ${tag}`,
+      title: `Rätsel Nummer ${tag}`,
+      intro: `Willkommen bei Türchen Nummer ${tag}! Mach es dir gemütlich und lies dir die Aufgabe genau durch.`,
+      question: `Hier folgt noch deine Rätsel-Aufgabe für den ${tag}. Dezember.`,
+      image: "",
+      hint: `Ein kleiner Tipp für Tag ${tag}: Schau genau hin!`,
+      solutionText: `Der Lösungsweg für Tag ${tag} führt direkt zum Zielcode.`,
+      code: `${padded}${padded}`
+    };
+  }
 }
+
