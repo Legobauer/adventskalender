@@ -1,0 +1,727 @@
+
+/* ============================================================================
+   GEMÜTLICHES ADVENTSKALENDER-DESIGN (PC & MOBILE RESPONSIVE)
+   ============================================================================ */
+
+:root {
+    --bg-cream: #faf6f0;
+    --bg-card: #ffffff;
+
+    --text-dark: #2c241e;
+    --text-muted: #6b5e54;
+
+    --green-dark: #1f4e3d;
+    --green-light: #2d6a4f;
+    --green-soft: #e8f3ee;
+
+    --red-warm: #a62626;
+    --red-soft: #fdeaea;
+
+    --gold-accent: #d4a038;
+    --gold-soft: #fcf6e6;
+
+    --border-light: #e6dfd5;
+
+    --shadow-soft: 0 8px 24px rgba(44, 36, 30, 0.08);
+    --shadow-hover: 0 12px 30px rgba(44, 36, 30, 0.14);
+
+    --radius: 16px;
+}
+
+/* ----------------------------------------------------------------------------
+   GRUNDEINSTELLUNGEN
+   ---------------------------------------------------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-top: 84px;
+    padding-bottom: 48px;
+}
+
+/* ----------------------------------------------------------------------------
+   HEADER & SCROLL-EFFEKT
+   ---------------------------------------------------------------------------- */
+
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    background-color: rgba(250, 246, 240, 0.85);
+    backdrop-filter: blur(8px);
+
+    border-bottom: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+/* Wird von app.js beim Runterscrollen hinzugefügt */
+
+#main-header.scrolled {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom-color: var(--border-light);
+    box-shadow: 0 4px 16px rgba(44, 36, 30, 0.06);
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--green-dark);
+    font-weight: 600;
+
+    padding: 6px 12px;
+    border-radius: 10px;
+
+    background: var(--green-soft);
+    transition: background 0.2s;
+}
+
+.back-link:hover {
+    background: #d7ebe2;
+}
+
+.sync-badge {
+    font-size: 1rem;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.2s;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Taler-Score oben rechts */
+
+.taler-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: var(--gold-soft);
+    border: 1px solid #ebd59e;
+    color: #7c5812;
+
+    padding: 6px 14px;
+    border-radius: 999px;
+
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Developer Controls */
+
+.dev-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dev-badge {
+    background: #333;
+    color: #fff;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    padding: 3px 7px;
+    border-radius: 6px;
+
+    letter-spacing: 0.5px;
+}
+
+/* ----------------------------------------------------------------------------
+   CONTAINER & HERO BANNER
+   ---------------------------------------------------------------------------- */
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-banner {
+    text-align: center;
+    margin: 16px 0 32px;
+}
+
+.hero-banner h1 {
+    font-size: 1.9rem;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+}
+
+.hero-banner p {
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* ----------------------------------------------------------------------------
+   24 TÜRCHEN GRID (HAUPTSEITE)
+   ---------------------------------------------------------------------------- */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Desktop: 6 Spalten x 4 Reihen = 24 Türchen */
+
+@media (min-width: 768px) {
+    .calendar-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+    }
+}
+
+/* Handy hochkant: 3 Spalten x 8 Reihen = 24 Türchen */
+
+@media (max-width: 480px) {
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+}
+
+.door-card {
+    appearance: none;
+
+    background: var(--bg-card);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius);
+
+    padding: 20px 10px;
+    min-height: 112px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    cursor: pointer;
+
+    box-shadow: var(--shadow-soft);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.door-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--green-light);
+}
+
+.door-number {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--green-dark);
+}
+
+.door-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Aktuelles Tages-Türchen hervorgehoben */
+
+.door-card.today {
+    border-color: var(--gold-accent);
+    background: linear-gradient(145deg, #ffffff, var(--gold-soft));
+    box-shadow: 0 8px 24px rgba(212, 160, 56, 0.22);
+}
+
+.door-card.today .door-status {
+    color: #8f630e;
+}
+
+/* Bereits gelöstes Türchen */
+
+.door-card.completed {
+    background: var(--green-soft);
+    border-color: #b7decb;
+}
+
+.door-card.completed .door-number {
+    color: var(--green-light);
+}
+
+.door-card.completed .door-status {
+    color: var(--green-dark);
+}
+
+/* Zukünftiges (gesperrtes) Türchen */
+
+.door-card.locked {
+    background: #f3eee7;
+    border-color: #e4ddd3;
+    opacity: 0.85;
+}
+
+.door-card.locked .door-number {
+    color: #8e8277;
+}
+
+/* Zu früh angeklickt -> Rot + Wackeln */
+
+.door-card.too-early {
+    background: var(--red-soft) !important;
+    border-color: var(--red-warm) !important;
+    animation: shake 0.4s ease;
+}
+
+.door-card.too-early .door-number,
+.door-card.too-early .door-status {
+    color: var(--red-warm) !important;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+/* ----------------------------------------------------------------------------
+   SUBPAGE (RÄTSEL-ANSICHT)
+   ---------------------------------------------------------------------------- */
+
+.subpage-container {
+    max-width: 720px;
+}
+
+.puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+
+    padding: 28px;
+
+    box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 480px) {
+    .puzzle-card {
+        padding: 20px 18px;
+    }
+}
+
+.puzzle-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.badge-date {
+    background: var(--green-dark);
+    color: #fff;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.badge-topic {
+    background: var(--gold-soft);
+    color: #7c5812;
+    border: 1px solid #ebd59e;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.puzzle-title {
+    font-size: 1.65rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.puzzle-intro {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 24px 0;
+}
+
+.puzzle-section h2 {
+    font-size: 1.2rem;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+.puzzle-question {
+    font-size: 1.08rem;
+
+    background: var(--bg-cream);
+    padding: 18px;
+    border-radius: 12px;
+
+    border-left: 4px solid var(--green-dark);
+}
+
+.puzzle-image-wrapper {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.puzzle-image-wrapper img {
+    max-width: 100%;
+    max-height: 420px;
+
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Hilfe- & Lösungs-Bereich */
+
+.help-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reveal-box {
+    display: none;
+
+    margin-top: 10px;
+    padding: 16px;
+
+    border-radius: 12px;
+    font-size: 0.96rem;
+}
+
+.reveal-box.visible {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+.hint-box {
+    background: var(--gold-soft);
+    border: 1px solid #ebd59e;
+    color: #5c400b;
+}
+
+.solution-box {
+    background: var(--red-soft);
+    border: 1px solid #f2bebe;
+    color: #5e1515;
+}
+
+.code-display {
+    margin-top: 14px;
+    padding: 14px;
+
+    background: #ffffff;
+    border-radius: 10px;
+    border: 2px dashed var(--red-warm);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.code-display span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.code-display strong {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    color: var(--red-warm);
+    font-family: monospace;
+}
+
+.complete-section {
+    margin-top: 28px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border-light);
+
+    text-align: center;
+}
+
+.complete-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+/* ----------------------------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------------------------- */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+
+    border: none;
+    border-radius: 12px;
+
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--green-dark);
+    color: #fff;
+
+    padding: 12px 22px;
+    font-size: 1rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--green-light);
+    transform: translateY(-1px);
+}
+
+.btn-large {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 1.05rem;
+}
+
+.btn-secondary {
+    width: 100%;
+
+    background: var(--gold-soft);
+    color: #7c5812;
+    border: 1px solid #ebd59e;
+
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #f7eccd;
+}
+
+.btn-warning {
+    width: 100%;
+
+    background: var(--red-soft);
+    color: var(--red-warm);
+    border: 1px solid #f2bebe;
+
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #fad7d7;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 9px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-dark);
+}
+
+.btn-outline:hover {
+    background: #efe9e0;
+}
+
+.btn-danger {
+    background: var(--red-warm);
+    color: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+   MODALS (EINLEITUNG & MOTIVATIONS-POP-UP)
+   ---------------------------------------------------------------------------- */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(28, 22, 18, 0.55);
+    backdrop-filter: blur(4px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-card {
+    background: var(--bg-card);
+
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+
+    padding: 28px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h2 {
+    color: var(--green-dark);
+    margin-bottom: 14px;
+}
+
+.modal-body p {
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.modal-actions {
+    margin-top: 22px;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-center .modal-actions {
+    justify-content: center;
+}
+
+/* ----------------------------------------------------------------------------
+   TOAST NACHRICHTEN (UNTEN EINGEBLENDET)
+   ---------------------------------------------------------------------------- */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(20px);
+
+    background: var(--text-dark);
+    color: #fff;
+
+    padding: 12px 20px;
+    border-radius: 999px;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+    z-index: 300;
+
+    text-align: center;
+    max-width: 90vw;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.error {
+    background: var(--red-warm);
+}
+
+/* ----------------------------------------------------------------------------
+   ANIMATIONEN
+   ---------------------------------------------------------------------------- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

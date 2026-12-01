@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventskalender</title>
+  <link rel="stylesheet" href="res/styles/style.css">
+</head>
+<body data-page="home">
+
+  <!-- HEADER (Oben fixiert, mit Scroll-Effekt & Taler-Anzeige) -->
+  <header id="main-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="brand-title">🎄 Adventskalender</span>
+        <span id="sync-indicator" class="sync-badge" title="Synchronisiert...">↻</span>
+      </div>
+
+      <div class="header-right">
+        <!-- Nur sichtbar bei ?dev=true -->
+        <div id="dev-controls" class="dev-controls" style="display: none;">
+          <span class="dev-badge">DEV</span>
+          <button onclick="resetAllProgress()" class="btn-small btn-danger">Reset</button>
+        </div>
+
+        <!-- Button zum erneuten Öffnen des Einleitungstexts -->
+        <button id="open-intro-btn" class="btn-small btn-outline" title="Anleitung anzeigen">
+          ℹ️ Anleitung
+        </button>
+
+        <!-- Taler-Score oben rechts -->
+        <div class="taler-pill">
+          <span class="taler-icon">🪙</span>
+          <span id="taler-count">0</span>
+          <span class="taler-label">Taler</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HAUPTBEREICH: 24 TÜRCHEN -->
+  <main class="container">
+    <section class="hero-banner">
+      <h1>24 Türchen voller Rätsel</h1>
+      <p>Öffne jeden Tag das passende Türchen, knacke das Rätsel und finde den 4-stelligen Code für deinen Kalender!</p>
+    </section>
+
+    <!-- Hier baut app.js automatisch die 24 Türchen ein -->
+    <section id="calendar-grid" class="calendar-grid"></section>
+  </main>
+
+  <!-- WILLKOMMENS-MODAL (Einleitungstext beim ersten Öffnen) -->
+  <div id="intro-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h2 id="intro-title">Willkommen!</h2>
+      <div id="intro-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="close-intro-btn" class="btn-primary">Verstanden & Zum Kalender</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS LADEN (Reihenfolge wichtig: zuerst data.js, dann app.js) -->
+  <script src="res/scripts/data.js"></script>
+  <script src="res/scripts/app.js"></script>
+</body>
+</html>
