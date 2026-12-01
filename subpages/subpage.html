@@ -3,32 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adventskalender</title>
+  <title>Türchen-Rätsel</title>
+  <!-- Beachte ../ weil wir im Ordner subpages/ sind -->
   <link rel="stylesheet" href="../res/styles/style.css">
 </head>
-<body data-page="home">
+<body data-page="subpage">
 
-  <!-- HEADER (Oben fixiert, mit Scroll-Effekt & Taler-Anzeige) -->
+  <!-- HEADER -->
   <header id="main-header">
     <div class="header-inner">
       <div class="header-left">
-        <span class="brand-title">🎄 Adventskalender</span>
+        <a href="../index.html" class="back-link">← Übersicht</a>
         <span id="sync-indicator" class="sync-badge" title="Synchronisiert...">↻</span>
       </div>
 
       <div class="header-right">
-        <!-- Nur sichtbar bei ?dev=true -->
         <div id="dev-controls" class="dev-controls" style="display: none;">
           <span class="dev-badge">DEV</span>
-          <button onclick="resetAllProgress()" class="btn-small btn-danger">Reset</button>
         </div>
 
-        <!-- Button zum erneuten Öffnen des Einleitungstexts -->
-        <button id="open-intro-btn" class="btn-small btn-outline" title="Anleitung anzeigen">
-          ℹ️ Anleitung
-        </button>
-
-        <!-- Taler-Score oben rechts -->
         <div class="taler-pill">
           <span class="taler-icon">🪙</span>
           <span id="taler-count">0</span>
@@ -38,29 +31,85 @@
     </div>
   </header>
 
-  <!-- HAUPTBEREICH: 24 TÜRCHEN -->
-  <main class="container">
-    <section class="hero-banner">
-      <h1>24 Türchen voller Rätsel</h1>
-      <p>Öffne jeden Tag das passende Türchen, knacke das Rätsel und finde den 4-stelligen Code für deinen Kalender!</p>
-    </section>
+  <!-- RÄTSEL-INHALT -->
+  <main class="container subpage-container">
+    <article class="puzzle-card">
+      <!-- Tagesthema & Datum -->
+      <div class="puzzle-meta">
+        <span id="day-badge" class="badge-date">Türchen 1</span>
+        <span id="day-topic" class="badge-topic">Tagesthema</span>
+      </div>
 
-    <!-- Hier baut app.js automatisch die 24 Türchen ein -->
-    <section id="calendar-grid" class="calendar-grid"></section>
+      <!-- Titel & Einleitungstext -->
+      <h1 id="day-title" class="puzzle-title">Titel</h1>
+      <p id="day-intro" class="puzzle-intro">Einleitungstext...</p>
+
+      <hr class="divider">
+
+      <!-- Rätsel: Aufgabenstellung -->
+      <section class="puzzle-section">
+        <h2>🧩 Das Rätsel</h2>
+        <p id="day-question" class="puzzle-question">Aufgabenstellung...</p>
+
+        <!-- Bild (wird von app.js ausgeblendet, falls kein Bild hinterlegt ist) -->
+        <div id="day-image-container" class="puzzle-image-wrapper" style="display: none;">
+          <img id="day-image" src="" alt="Rätselbild">
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- HILFE & LÖSUNG BEREICH -->
+      <section class="help-section">
+        <!-- 1. Hinweis -->
+        <div class="help-block">
+          <button id="show-hint-btn" class="btn-secondary">
+            💡 Hinweis anzeigen (-30 Taler)
+          </button>
+          <div id="hint-box" class="reveal-box hint-box">
+            <strong>Hinweis:</strong>
+            <p id="hint-text"></p>
+          </div>
+        </div>
+
+        <!-- 2. Komplettlösung -->
+        <div class="help-block">
+          <button id="show-solution-btn" class="btn-warning">
+            🔑 Lösung anzeigen (-70 Taler)
+          </button>
+          <div id="solution-box" class="reveal-box solution-box">
+            <strong>Auflösung & Lösungsweg:</strong>
+            <p id="solution-text"></p>
+            <div class="code-display">
+              <span>Zahlencode für deinen Kalender:</span>
+              <strong id="solution-code">0000</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABSCHLIESSEN BUTTON -->
+      <div class="complete-section">
+        <p class="complete-hint">Code am Kalender eingetippt und Türchen geöffnet?</p>
+        <button id="complete-btn" class="btn-primary btn-large">
+          Aufgabe abschließen (+100 Taler sichern)
+        </button>
+      </div>
+    </article>
   </main>
 
-  <!-- WILLKOMMENS-MODAL (Einleitungstext beim ersten Öffnen) -->
-  <div id="intro-modal" class="modal-overlay">
-    <div class="modal-card">
-      <h2 id="intro-title">Willkommen!</h2>
-      <div id="intro-body" class="modal-body"></div>
+  <!-- MOTIVATIONS-POP-UP NACH DEM ABSCHLIESSEN -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-card text-center">
+      <h2 id="success-title">Super gemacht!</h2>
+      <p id="success-message" class="modal-body"></p>
       <div class="modal-actions">
-        <button id="close-intro-btn" class="btn-primary">Verstanden & Zum Kalender</button>
+        <button id="success-back-btn" class="btn-primary">Zurück zum Kalender</button>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPTS LADEN (Reihenfolge wichtig: zuerst data.js, dann app.js) -->
+  <!-- SCRIPTS LADEN -->
   <script src="../res/scripts/data.js"></script>
   <script src="../res/scripts/app.js"></script>
 </body>
