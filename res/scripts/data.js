@@ -61,14 +61,48 @@ const RAETSEL_DATA = {
     code: "1953"
   },
   3: { /*3D Druck vorher anschmeißen! */
-    topic: "Sprachen",
+    topic: "Sprachen • Kunst",
     title: "Am Ende des Lateins",
     intro: "Das heutige Rätsel könnte auch ein Vokabeltest sein! Und das in dreifacher hinsicht.",
     question: "tribus dimensionibus altus",
-    image: "",
+    image: "res/img/03/03.png",
     hint: "🪜 🧊🖨️",
     solutionText: `Auf dem Dachboden im 3D Drucker`,
     code: "Ein bisschen Bewegung ist immer gut. Schaut doch einfach selbst nach!"
+  },
+   4: { /*3D Druck vorher anschmeißen! */
+    topic: "Erkunden",
+    title: "Auf Wanderschaft",
+    intro: "Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?",
+    question: `↓ 52°26'32.5"N 13°28'41.0"E ↓`,
+    image: "", /* Hier kommt das Bild vom Standort hin!*/
+    hint: "🔴",
+    solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke?
+    Sucht nach der kleinen 🔴 Box auf 2 Uhr.`,
+    code: "6284"
+  },
+  5: { /*3D Druck vorher anschmeißen! */
+    topic: "Film",
+    title: "Frame für frame",
+    intro: "Heute wird es episch. Viel Spaß bei dieser NEUEN Herausforderung!",
+    question: "🦖🦴🦴🦴 [01:55:00]", /*Richtige Zeit muss noch rein!"*/
+    image: "res/img/05/05.png",
+    hint: "Film: Jurassic World III - Ihr müsst im richtigen Moment stoppen.",
+    solutionText: `Wenn ihr im richtigen Moment stoppt solltet ihr den Code im Terminal sehen:`,
+    code: "9517"
+  },
+  6: { /*3D Druck vorher anschmeißen! */
+    topic: "Mathe • Variablen",
+    title: "Nikolausstiefel",
+    intro: "Habt ihr schon geguckt, was euch der Nikolaus in die Stiefel gesteckt hat? Zählt mal nach!",
+    question: `🥾 = Anzahl an Süßigkeiten in euren Stiefeln zusammen
+    RAD
+
+    √(9253764) × (sin(ln(🥾))² + cos(ln(🥾))²) + (🥾 ÷ 🥾) − 1`,
+    image: "",
+    hint: "Hast du den Taschenrechner wirklich auf RAD gestellt? Such im wissenschaftlichen Modus",
+    solutionText: "Egal was du für eine Zahl für 🥾 einsetzt, es kommt immer das gleiche raus.",
+    code: "3042"
   }
 };
 
