@@ -70,36 +70,36 @@ const RAETSEL_DATA = {
     solutionText: `Auf dem Dachboden im 3D Drucker`,
     code: "Ein bisschen Bewegung ist immer gut. Schaut doch einfach selbst nach!"
   },
-   4: { /*3D Druck vorher anschmeißen! */
+   4: { 
     topic: "Erkunden",
     title: "Auf Wanderschaft",
     intro: "Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?",
-    question: `↓ 52°26'32.5"N 13°28'41.0"E ↓`,
-    image: "", /* Hier kommt das Bild vom Standort hin!*/
-    hint: "🔴",
-    solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke?
-    Sucht nach der kleinen 🔴 Box auf 2 Uhr.`,
+    question: `↓ 52°26'32.5"N 13°28'41.0"E ↓↓🌟↓↓`,
+    image: "res/img/04/04",
+    hint: `Denn Koordinaten nach <strong>unten</strong> folgen und nach <strong>oben</strong> schauen!`,
+    solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke? 
+    Sucht nach der kleinen 🌟 Box auf 2 Uhr.`,
     code: "6284"
   },
-  5: { /*3D Druck vorher anschmeißen! */
+  5: {
     topic: "Film",
     title: "Frame für frame",
-    intro: "Heute wird es episch. Viel Spaß bei dieser NEUEN Herausforderung!",
-    question: "🦖🦴🦴🦴 [01:55:00]", /*Richtige Zeit muss noch rein!"*/
+    intro: "Heute wird es episch (Und wir bleiben drinnen). Viel Spaß bei dieser NEUEN Herausforderung!",
+    question: "🦖🌍🦴🦴🦴 [01:53:20]",
     image: "res/img/05/05.png",
-    hint: "Film: Jurassic World III - Ihr müsst im richtigen Moment stoppen.",
+    hint: "Film: Jurassic World III - Letze Zahl 7",
     solutionText: `Wenn ihr im richtigen Moment stoppt solltet ihr den Code im Terminal sehen:`,
     code: "9517"
   },
-  6: { /*3D Druck vorher anschmeißen! */
+  6: { 
     topic: "Mathe • Variablen",
     title: "Nikolausstiefel",
     intro: "Habt ihr schon geguckt, was euch der Nikolaus in die Stiefel gesteckt hat? Zählt mal nach!",
     question: `🥾 = Anzahl an Süßigkeiten in euren Stiefeln zusammen
-    RAD
+    (Taschenrechner) RAD
 
     √(9253764) × (sin(ln(🥾))² + cos(ln(🥾))²) + (🥾 ÷ 🥾) − 1`,
-    image: "",
+    image: "res/img/06/06.png",
     hint: "Hast du den Taschenrechner wirklich auf RAD gestellt? Such im wissenschaftlichen Modus",
     solutionText: "Egal was du für eine Zahl für 🥾 einsetzt, es kommt immer das gleiche raus.",
     code: "3042"

@@ -432,16 +432,40 @@ function initSubpage() {
     document.getElementById("day-question").textContent = data.question;
 
     // Bild anzeigen (falls eins hinterlegt ist)
+    // Bild anzeigen (falls eins hinterlegt ist)
     const imgContainer = document.getElementById("day-image-container");
     const imgEl = document.getElementById("day-image");
 
     if (data.image && data.image.trim() !== "") {
-        imgEl.src = data.image;
         imgEl.alt = data.title;
         imgContainer.style.display = "block";
+
+        // Prüfen, ob schon eine Dateiendung angegeben wurde (z.B. ".png")
+        const hasExtension = /\.[a-zA-Z0-9]{2,5}$/.test(data.image.trim());
+
+        if (hasExtension) {
+            imgEl.onerror = null;
+            imgEl.src = data.image;
+        } else {
+            const extensions = ["jpg", "png", "jpeg", "webp", "gif", "heic"];
+            let extIndex = 0;
+
+            const tryNextExt = () => {
+                if (extIndex >= extensions.length) {
+                    imgContainer.style.display = "none"; // Kein passendes Bild gefunden
+                    return;
+                }
+                imgEl.src = `${data.image.trim()}.${extensions[extIndex]}`;
+                extIndex++;
+            };
+
+            imgEl.onerror = tryNextExt;
+            tryNextExt();
+        }
     } else {
         imgContainer.style.display = "none";
     }
+
 
     // Hinweis- & Lösungs-Texte vorbereiten
     document.getElementById("hint-text").textContent = data.hint;
