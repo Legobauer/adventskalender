@@ -76,7 +76,7 @@ const RAETSEL_DATA = {
     intro: "Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?",
     question: `↓ 52°26'32.5"N 13°28'41.0"E ↓↓🌟↓↓`,
     image: "res/img/04/04",
-    hint: `Denn Koordinaten nach <strong>unten</strong> folgen und nach <strong>oben</strong> schauen!`,
+    hint: `Denn Koordinaten nach unten folgen und nach oben schauen!`,
     solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke? 
     Sucht nach der kleinen 🌟 Box auf 2 Uhr.`,
     code: "6284"
