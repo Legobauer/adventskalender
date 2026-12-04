@@ -74,6 +74,7 @@ const RAETSEL_DATA = {
     topic: "Erkunden",
     title: "Auf Wanderschaft",
     intro: `Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?
+
 Ihr dürft die Koordinaten einlesen sobald ihr das Haus verlassen habt!
 
 Aufgeben oder verschieben ist keine Option!`,
