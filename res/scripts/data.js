@@ -78,7 +78,7 @@ const RAETSEL_DATA = {
     image: "res/img/04/04",
     hint: `Denn Koordinaten nach unten folgen und nach oben schauen!`,
     solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke? 
-    Sucht nach der kleinen 🌟 Box auf 2 Uhr.`,
+    Sucht nach der kleinen 🌟 Box um die Ecke links auf 11 Uhr.`,
     code: "6284"
   },
   5: {
