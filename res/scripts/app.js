@@ -429,7 +429,7 @@ function initSubpage() {
     document.getElementById("day-topic").textContent = data.topic;
     document.getElementById("day-title").textContent = data.title;
     document.getElementById("day-intro").textContent = data.intro;
-    document.getElementById("day-question").textContent = data.question;
+    document.getElementById("day-question").innerHTML = data.question;
 
     // Bild anzeigen (falls eins hinterlegt ist)
     // Bild anzeigen (falls eins hinterlegt ist)

@@ -103,6 +103,19 @@ const RAETSEL_DATA = {
     hint: "Hast du den Taschenrechner wirklich auf RAD gestellt? Such im wissenschaftlichen Modus",
     solutionText: "Egal was du für eine Zahl für 🥾 einsetzt, es kommt immer das gleiche raus.",
     code: "3042"
+  },
+  7: { 
+    topic: "Handwerk",
+    title: "Manchmal braucht man Werkzeuge",
+    intro: "Heute gibt es mal nichts zu rechnen sondern nur zu recharchieren. Viel Spaß!",
+    question: `<div class="ai-prompt-box">┌──────────────────────────────┐
+│ 🖼️ + 𝙸𝚗𝚝𝚎𝚛𝚗𝚊𝚝𝚒𝚘𝚗𝚊𝚕𝚎𝚜         │
+│      𝙵𝚎𝚒𝚗𝚐𝚎𝚠𝚒𝚗𝚍𝚎          ⬆️ │
+└──────────────────────────────┘</div>`,
+    image: "res/img/07/07.png",
+    hint: "Fügt das Bild mit dem Prompt in eine KI eurer Wahl.",
+    solutionText: "Das Bild zeigt einen Querschnitt einer ehemaligen deutschen DIN 960 Schraube. Inszwischen genannt ISO 8765",
+    code: "8765"
   }
 };
 
