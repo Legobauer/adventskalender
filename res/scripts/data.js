@@ -73,7 +73,11 @@ const RAETSEL_DATA = {
    4: { 
     topic: "Erkunden",
     title: "Auf Wanderschaft",
-    intro: "Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?",
+    intro: `Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?
+
+Ihr dürft die Koordinaten einlesen sobald ihr das Haus verlassen habt!
+
+Aufgeben oder verschieben ist keine Option!`,
     question: `↓ 52°26'32.5"N 13°28'41.0"E ↓↓🌟↓↓`,
     image: "res/img/04/04",
     hint: `Denn Koordinaten nach unten folgen und nach oben schauen!`,
