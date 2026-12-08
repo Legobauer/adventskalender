@@ -140,7 +140,7 @@ Aufgeben oder verschieben ist keine Option!`,
     topic: "Chemie",
     title: "Eine besodere Verbindung",
     intro: "Spontan durchs Chemie-Labor gelaufen, nicht richtig aufgepasst und den Papierkorb im Weg übersehen. Gestolpert. Abgefangen. In ein Regal gestürzt. Zack! Bumm! Bang! Und schon ist der ganze Boden voller Scherben. Die Chemikalien jedoch haben sich vermischt und reagieren miteinander. DU musst schnell mit dem PSE prüfen, um was für eine Verbindung und Zahlen es sich handelt, nicht dass sie hoch reaktiv und gefährlich ist! Und danach aufräumen, den ORDUNG muss sein!",
-    question: `Ⓦ Chrom + Strickstoff + Sauerstoff ⟶ Chromnitridoxid |exotherm
+    question: `Ⓦ Chrom + Stickstoff + Sauerstoff ⟶ Chromnitridoxid |exotherm
     Ⓑ ?? + ? + ? ⟶ CrNO
     `,
     image: "res/img/09/09.png",
