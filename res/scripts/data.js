@@ -125,8 +125,7 @@ Aufgeben oder verschieben ist keine Option!`,
     topic: "Geheim • Backen",
     title: "Eulenpost",
     intro: "Wart ihr heute schon am Briefkasten?",
-    question: `
-    Zutaten:
+    question: `Zutaten:
     • Boden: 200 g Mehl, 100 g Butter, 80 g Zucker, 1 Ei
     • Füllung: 1 kg Magerquark, 200 g Zucker, 3 Eier, 1 Päckchen Vanillepuddingpulver, etwas Zitronensaft
     Zubereitung:
@@ -134,8 +133,8 @@ Aufgeben oder verschieben ist keine Option!`,
     `,
     image: "res/img/08/08.png",
     hint: "Passwort Käsekuchen",
-    solutionText: "Ihr müsst bei der Nummer aus dem Brief anrufen.",
-    code: "5190"
+    solutionText: "Ihr müsst bei der Nummer aus dem Brief anrufen!",
+    code: "----" /*5190*/
   }
 };
 
