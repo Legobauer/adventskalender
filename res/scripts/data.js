@@ -135,6 +135,18 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Passwort Käsekuchen",
     solutionText: "Ihr müsst bei der Nummer aus dem Brief anrufen!",
     code: "----" /*5190*/
+  },
+  9: {
+    topic: "Chemie",
+    title: "Eine besodere Verbindung",
+    intro: "Spontan durchs Chemie-Labor gelaufen, nicht richtig aufgepasst und den Papierkorb im Weg übersehen. Gestolpert. Abgefangen. In ein Regal gestürzt. Zack! Bumm! Bang! Und schon ist der ganze Boden voller Scherben. Die Chemikalien jedoch haben sich vermischt und reagieren miteinander. DU musst schnell mit dem PSE prüfen, um was für eine Verbindung und Zahlen es sich handelt, nicht dass sie hoch reaktiv und gefährlich ist! Und danach aufräumen, den ORDUNG muss sein!",
+    question: `Ⓦ Chrom + Strickstoff + Sauerstoff ⟶ Chromnitridoxid |exotherm
+    Ⓑ ?? + ? + ? ⟶ CrNO
+    `,
+    image: "res/img/09/09.png",
+    hint: "https://t1p.de/PeriodensystemDerElemente (Ordnungszahlen)",
+    solutionText: "Die Ordnungszahlen der Elemente Chrom (24), Stickstoff (7) und Sauerstoff (8) ergeben die Lösung 2478.",
+    code: "2478"
   }
 };
 
@@ -155,4 +167,3 @@ for (let tag = 1; tag <= 24; tag++) {
     };
   }
 }
-
