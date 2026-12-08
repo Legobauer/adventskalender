@@ -120,6 +120,22 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Fügt das Bild mit dem Prompt in eine KI eurer Wahl.",
     solutionText: "Das Bild zeigt einen Querschnitt einer ehemaligen deutschen DIN 960 Schraube. Inszwischen genannt ISO 8765",
     code: "8765"
+  },
+  8: {
+    topic: "Geheim • Backen",
+    title: "Eulenpost",
+    intro: "Wart ihr heute schon am Briefkasten?",
+    question: `
+    Zutaten:
+    • Boden: 200 g Mehl, 100 g Butter, 80 g Zucker, 1 Ei
+    • Füllung: 1 kg Magerquark, 200 g Zucker, 3 Eier, 1 Päckchen Vanillepuddingpulver, etwas Zitronensaft
+    Zubereitung:
+    Boden kneten und in eine Springform drücken. Zutaten für das Passwort zusammenrühren, darauf gießen und bei 175 °C ca. 60 Minuten backen.
+    `,
+    image: "res/img/08/08.png",
+    hint: "Passwort Käsekuchen",
+    solutionText: "Ihr müsst bei der Nummer aus dem Brief anrufen.",
+    code: "5190"
   }
 };
 
