@@ -401,9 +401,8 @@ function initSubpage() {
     // Dynamisches Favicon mit der aktuellen Tageszahl setzen
     const favicon = document.getElementById("dynamic-favicon");
     if (favicon) {
-    favicon.href = `data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f4e3d'/><text x='50' y='72' font-family='sans-serif' font-weight='bold' font-size='58' fill='white' text-anchor='middle'>${tag}</text></svg>`;
+        favicon.href = `data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f4e3d'/><text x='50' y='72' font-family='sans-serif' font-weight='bold' font-size='58' fill='white' text-anchor='middle'>${tag}</text></svg>`;
     }
-
 
     if (!data) {
         console.error(`Keine Rätseldaten für Tag ${tag} gefunden.`);
@@ -422,6 +421,9 @@ function initSubpage() {
 
     const dayState = appState.tage[tag];
 
+    // Prüfen, ob für diesen Tag eigene Hinweiskosten gesetzt sind (sonst Standard 30)
+    const currentHintCost = typeof data.hintCost === "number" ? data.hintCost : CONFIG.costHint;
+
     // Inhalte in die Seite einfügen
     document.getElementById("day-badge").textContent =
         `Türchen ${tag} • ${String(tag).padStart(2, "0")}. Dezember`;
@@ -432,7 +434,6 @@ function initSubpage() {
     document.getElementById("day-question").innerHTML = data.question;
 
     // Bild anzeigen (falls eins hinterlegt ist)
-    // Bild anzeigen (falls eins hinterlegt ist)
     const imgContainer = document.getElementById("day-image-container");
     const imgEl = document.getElementById("day-image");
 
@@ -440,7 +441,6 @@ function initSubpage() {
         imgEl.alt = data.title;
         imgContainer.style.display = "block";
 
-        // Prüfen, ob schon eine Dateiendung angegeben wurde (z.B. ".png")
         const hasExtension = /\.[a-zA-Z0-9]{2,5}$/.test(data.image.trim());
 
         if (hasExtension) {
@@ -452,7 +452,7 @@ function initSubpage() {
 
             const tryNextExt = () => {
                 if (extIndex >= extensions.length) {
-                    imgContainer.style.display = "none"; // Kein passendes Bild gefunden
+                    imgContainer.style.display = "none";
                     return;
                 }
                 imgEl.src = `${data.image.trim()}.${extensions[extIndex]}`;
@@ -465,7 +465,6 @@ function initSubpage() {
     } else {
         imgContainer.style.display = "none";
     }
-
 
     // Hinweis- & Lösungs-Texte vorbereiten
     document.getElementById("hint-text").textContent = data.hint;
@@ -483,7 +482,13 @@ function initSubpage() {
         if (dayState.hintUsed) {
             hintBox.classList.add("visible");
             hintBtn.disabled = true;
-            hintBtn.textContent = "Hinweis freigeschaltet (-30 Taler)";
+            hintBtn.textContent = currentHintCost === 0
+                ? "Hinweis freigeschaltet (Kostenlos)"
+                : `Hinweis freigeschaltet (-${currentHintCost} Taler)`;
+        } else {
+            hintBtn.textContent = currentHintCost === 0
+                ? "💡 Hinweis anzeigen (Kostenlos!)"
+                : `💡 Hinweis anzeigen (-${currentHintCost} Taler)`;
         }
 
         if (dayState.solutionUsed) {
@@ -496,7 +501,7 @@ function initSubpage() {
         let possiblePoints = CONFIG.pointsBase;
 
         if (dayState.hintUsed) {
-            possiblePoints -= CONFIG.costHint;
+            possiblePoints -= currentHintCost;
         }
 
         if (dayState.solutionUsed) {
@@ -522,9 +527,11 @@ function initSubpage() {
     hintBtn.addEventListener("click", async () => {
         if (dayState.hintUsed || dayState.completed) return;
 
-        if (!confirm(
-            `Möchtest du wirklich den Hinweis anzeigen? Das reduziert deine mögliche Belohnung heute um ${CONFIG.costHint} Taler.`
-        )) {
+        const confirmMsg = currentHintCost === 0
+            ? "Möchtest du den kostenlosen Hinweis für heute anzeigen?"
+            : `Möchtest du wirklich den Hinweis anzeigen? Das reduziert deine mögliche Belohnung heute um ${currentHintCost} Taler.`;
+
+        if (!confirm(confirmMsg)) {
             return;
         }
 
@@ -556,7 +563,6 @@ function initSubpage() {
 
     // Button: Aufgabe abschließen
     completeBtn.addEventListener("click", async () => {
-
         if (dayState.completed) {
             window.location.href = "../index.html";
             return;
@@ -565,7 +571,7 @@ function initSubpage() {
         let earned = CONFIG.pointsBase;
 
         if (dayState.hintUsed) {
-            earned -= CONFIG.costHint;
+            earned -= currentHintCost;
         }
 
         if (dayState.solutionUsed) {
@@ -589,6 +595,7 @@ function initSubpage() {
         );
     });
 }
+
 
 // ----------------------------------------------------------------------------
 // ERFOLGS-POPUP
