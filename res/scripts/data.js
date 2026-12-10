@@ -147,6 +147,17 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "https://t1p.de/PeriodensystemDerElemente (Ordnungszahlen)",
     solutionText: "Die Ordnungszahlen der Elemente Chrom (24), Stickstoff (7) und Sauerstoff (8) ergeben die Lösung 2478.",
     code: "2478"
+  },
+  10: {
+    topic: "Geheim",
+    title: "Ein code'iger Code!",
+    intro: "Inzwischen besteht sogar die Gefahr, dass unsere sichere Fernsprechapparat-Verbindung abgehört wird. Daher müssen wir auf alt bewährte Mittel zurückgreifen. Die Nummer habt ihr ja noch, dann wisst ihr ja wie ihr uns erreichen könnt! [𝐷𝑖𝑒 𝑂𝑟𝑔𝑎𝑛𝑖𝑠𝑎𝑡𝑖𝑜𝑛]",
+    question: "Hört gut zu!",
+    image: "res/img/10/10.png",
+    hint: `❶ Wenn die Telefonverbindung zu kompliziert ist, könnt ihr auch hier nochmal nachhören: [https://t1p.de/morsecode10]
+    ❷ Ansonsten öffnet einmal das schwarze Kästchen, mit der Nummer 07`,
+    solutionText: "Der Morsecode verrät, der code lautet 6931",
+    code: "6931"
   }
 };
 
