@@ -10,5 +10,3 @@ Codes:
   "3725", "5489", "1630", "7954",
   "4208", "9816", "3567", "8043"
 
--.. . .-. / -.-. --- -.. . / .-.. .- ..- - . - / -.... ----. ...-- .----
-https://legobauer.github.io/adventskalender/subpages/res/img/10/code.mp3
