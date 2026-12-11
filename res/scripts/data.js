@@ -160,6 +160,17 @@ Aufgeben oder verschieben ist keine Option!`,
     ❷ Ansonsten öffnet einmal das schwarze Kästchen, mit der Nummer 07`,
     solutionText: "Der Morsecode verrät, der code lautet 6931",
     code: "6931"
+  },
+  11: {
+    topic: "Geschichte",
+    title: "Vor ewiger Zeit",
+    intro: "Wir machen eine kleine Zeitreise nach Portugal. Eine verherende Schlacht entschied damals über die Unabhängigkeit des ganzen Landes – und heute darüber, ob ihr eure Schokolade bekommt.",
+    question: "Der alte Schlachtplan verrät euch etwas über die Zeit dieses historischen Triumphs.",
+    image: "res/img/11/11.png",
+    hintCost: 40,
+    hint: "Die vier Farbkleckse (Gold – Grün – Lila – Blau) zeigen euch, was ihr zählen müsst: goldene Krone beim Lager, grüne Heeresblöcke in der Mitte, lila X-Markierungen auf der Portugal-Karte und blaue Schilde im großen Wappen.",
+    solutionText: "1 Goldene Krone, 3 Grüne Heere, 8 Lila Kreuze, 5 Blaue Schilde",
+    code: "1385"
   }
 };
 
