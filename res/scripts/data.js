@@ -171,8 +171,21 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Die vier Farbkleckse (Gold – Grün – Lila – Blau) zeigen euch, was ihr zählen müsst: goldene Krone beim Lager, grüne Heeresblöcke in der Mitte, lila X-Markierungen auf der Portugal-Karte und blaue Schilde im großen Wappen.",
     solutionText: "1 Goldene Krone, 3 Grüne Heere, 8 Lila Kreuze, 5 Blaue Schilde",
     code: "1385"
+  },
+  12: {
+    topic: "Suche",
+    title: "Unter der Lupe",
+    intro: "Halbzeit! Die Hälfte ist fast geschaft doch es warten danach noch 12 weitere spannende Herausforderungen auf eucht. Aber jetzt erstmal viel Spaß bei dieser!",
+    question: `<img src="res/img/12/1.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/2.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/3.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/4.png" style="height: 1.5em; vertical-align: middle;">`,
+    image: "",
+    hint: "",
+    solutionText: `Zettel 5 7 2 0`,
+    code: "5720"
   }
-};
+}
 
 // Automatischer Platzhalter-Generator für uneingetragene Tage
 // Automatischer Platzhalter nur für Tage, die oben noch nicht eingetragen sind
