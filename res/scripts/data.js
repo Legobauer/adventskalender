@@ -195,7 +195,8 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Heute gibt es keinen Hinweis",
     solutionText: "Gelöst stehen an den Stellen A, B, C und D:",
     code: "8361"
-}
+  }
+};
 
 // Automatischer Platzhalter-Generator für uneingetragene Tage
 // Automatischer Platzhalter nur für Tage, die oben noch nicht eingetragen sind
