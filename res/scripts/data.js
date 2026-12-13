@@ -184,7 +184,17 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "",
     solutionText: `Zettel 5 7 2 0`,
     code: "5720"
-  }
+  },
+  13: {
+    topic: "Sudoku",
+    title: "Knifflig",
+    intro: "Heute wartet ein spannendes Sudoku auf euch. Mal sehen ob ihr es lösen könnt!?",
+    question: "ABCD",
+    image: "res/img/13/13.png",
+    hintCost: 0,
+    hint: "Heute gibt es keinen Hinweis",
+    solutionText: "Gelöst stehen an den Stellen A, B, C und D:",
+    code: "8361"
 }
 
 // Automatischer Platzhalter-Generator für uneingetragene Tage
