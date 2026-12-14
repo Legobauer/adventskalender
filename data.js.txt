@@ -1,0 +1,217 @@
+// ============================================================================
+// KONFIGURATION & RÄTSEL-DATEN
+// ============================================================================
+
+const CONFIG = {
+  // Trage hier deine Gist-ID ein (der lange Code am Ende deiner Gist-URL)
+  gistId: "4d85cf02b906dd708877907ed06f8042",
+  gistFilename: "fortschritt.json",
+
+  // Welches Jahr & welcher Monat gelten für den Kalender? (11 = Dezember in JS, da 0-basiert!)
+  calendarYear: 2026,
+  calendarMonth: 11, // 11 = Dezember
+
+  // Punkte- / Taler-Werte
+  pointsBase: 100,
+  costHint: 30,
+  costSolution: 70
+};
+
+// Einleitungstext für das Willkommens-Pop-up auf der Startseite
+// (Du kannst hier auch HTML-Tags wie <br> oder <strong> nutzen)
+const INTRO_TEXT = {
+  title: "Willkommen im digitalen Adventskalender!",
+  body: `
+    <p>Schön, dass ihr den Weg zur Website gefunden habt!</p>
+    <p>Jeden Tag wird es ab jetzt eine Aufgabe geben. Ein Rätsel, eine Knobelaufgabe oder sogar eine Challenge? Ihr werdet es noch früh genug sehen!</p>
+    <p>Doch als erstes wundert ihr euch sicher, was es mit diesem seltsamen Apparat vor euch auf sich hat. Keine Sorge, das findet ihr schon raus.</p>
+    <div style="background:#faf6f0; border:1px solid #e6dfd5; border-radius:12px; padding:12px; margin:14px 0; text-align:center;">
+      <strong>Kleiner Tipp:</strong><br>
+      <span style="font-size:1.15rem; letter-spacing:1px;">⏼ ➡︎ 🔵 &nbsp;|&nbsp; ⏼ ➡︎ 🔵⚪ &nbsp;|&nbsp; 🔢 ➡︎ ⏯ ➡︎ 🟢╱🔴</span>
+    </div>
+    <p><strong>Das Taler-System:</strong><br>
+    Für jedes gelöste Rätsel bekommt ihr <strong>100 Taler</strong>.<br>
+    • Braucht ihr einen <strong>Hinweis</strong>, kostet euch das <strong>30 Taler</strong>.<br>
+    • Lasst ihr euch die <strong>komplette Lösung</strong> anzeigen, kostet das weitere <strong>70 Taler</strong>.</p>
+    <p>Viel Spaß beim Rätseln und eine schöne Adventszeit!</p>
+  `
+};
+
+
+// Alle 24 Türchen (Tag 1 als Beispiel ausgefüllt, Tag 2-24 als Vorlage)
+const RAETSEL_DATA = {
+  1: {
+    topic: "Mathe",
+    title: "Knifflige Weihnachten",
+    intro: "Wir starten erstmal leicht mit einer kleinen Kettenaufgabe. Viel Spaß!",
+    question: "(((9876-3456):6)*4)+549",
+    image: "res/img/01/01.png", // Pfad relativ zum Ordner 'subpages/' (leer lassen "", falls kein Bild)
+    hint: "Wenn ihr es nicht im Kopf schafft, dürft ihr jetzt doch den Taschenrechner herausholen.",
+    solutionText: "9.876 - 3.456 = 6.420 | 6.420 : 6 = 1.070 | 1.070 * 4 = 4.280 | 4.280 + 549 = 4.829",
+    code: "4829"
+  },
+  2: {
+    topic: "Logik",
+    title: "Komplizierte Vergangenheit",
+    intro: "Und weiter geht die wilde Fahrt! Rätsel 2 eilt gleich herbei!",
+    question: "👵i🧓i 📅 + √4",
+    image: "",
+    hint: "Geburtsdatum",
+    solutionText: `Omi & Omis Geburtsdatum + 2 = 1953`,
+    code: "1953"
+  },
+  3: { /*3D Druck vorher anschmeißen! */
+    topic: "Sprachen • Kunst",
+    title: "Am Ende des Lateins",
+    intro: "Das heutige Rätsel könnte auch ein Vokabeltest sein! Und das in dreifacher hinsicht.",
+    question: "tribus dimensionibus altus",
+    image: "res/img/03/03.png",
+    hint: "🪜 🧊🖨️",
+    solutionText: `Auf dem Dachboden im 3D Drucker`,
+    code: "Ein bisschen Bewegung ist immer gut. Schaut doch einfach selbst nach!"
+  },
+   4: { 
+    topic: "Erkunden",
+    title: "Auf Wanderschaft",
+    intro: `Heute geht es mal an die frische Luft! Ein bisschen Bewegung ist immer gut. Mal sehen wohin euch der Weg verschlägt?
+
+Ihr dürft die Koordinaten einlesen sobald ihr das Haus verlassen habt!
+
+Aufgeben oder verschieben ist keine Option!`,
+    question: `↓ 52°26'32.5"N 13°28'41.0"E ↓↓🌟↓↓`,
+    image: "res/img/04/04",
+    hint: `Denn Koordinaten nach unten folgen und nach oben schauen!`,
+    solutionText: `Seid ihr dem ↓ gefolgt und unter der Brücke? 
+    Sucht nach der kleinen 🌟 Box um die Ecke links auf 11 Uhr.`,
+    code: "6284"
+  },
+  5: {
+    topic: "Film",
+    title: "Frame für frame",
+    intro: "Heute wird es episch (Und wir bleiben drinnen). Viel Spaß bei dieser NEUEN Herausforderung!",
+    question: "🦖🌍🦴🦴🦴 [01:53:20]",
+    image: "res/img/05/05.png",
+    hint: "Film: Jurassic World III - Letze Zahl 7",
+    solutionText: `Wenn ihr im richtigen Moment stoppt solltet ihr den Code im Terminal sehen:`,
+    code: "9517"
+  },
+  6: { 
+    topic: "Mathe • Variablen",
+    title: "Nikolausstiefel",
+    intro: "Habt ihr schon geguckt, was euch der Nikolaus in die Stiefel gesteckt hat? Zählt mal nach!",
+    question: `🥾 = Anzahl an Süßigkeiten in euren Stiefeln zusammen
+    (Taschenrechner) RAD
+
+    √(9253764) × (sin(ln(🥾))² + cos(ln(🥾))²) + (🥾 ÷ 🥾) − 1`,
+    image: "res/img/06/06.png",
+    hint: "Hast du den Taschenrechner wirklich auf RAD gestellt? Such im wissenschaftlichen Modus",
+    solutionText: "Egal was du für eine Zahl für 🥾 einsetzt, es kommt immer das gleiche raus.",
+    code: "3042"
+  },
+  7: { 
+    topic: "Handwerk",
+    title: "Manchmal braucht man Werkzeuge",
+    intro: "Heute gibt es mal nichts zu rechnen sondern nur zu recharchieren. Viel Spaß!",
+    question: `<div class="ai-prompt-box">┌──────────────────────────────┐
+│ 🖼️ + 𝙸𝚗𝚝𝚎𝚛𝚗𝚊𝚝𝚒𝚘𝚗𝚊𝚕𝚎𝚜         │
+│      𝙵𝚎𝚒𝚗𝚐𝚎𝚠𝚒𝚗𝚍𝚎          ⬆️ │
+└──────────────────────────────┘</div>`,
+    image: "res/img/07/07.png",
+    hint: "Fügt das Bild mit dem Prompt in eine KI eurer Wahl.",
+    solutionText: "Das Bild zeigt einen Querschnitt einer ehemaligen deutschen DIN 960 Schraube. Inszwischen genannt ISO 8765",
+    code: "8765"
+  },
+  8: {
+    topic: "Geheim • Backen",
+    title: "Eulenpost",
+    intro: "Wart ihr heute schon am Briefkasten?",
+    question: `Zutaten:
+    • Boden: 200 g Mehl, 100 g Butter, 80 g Zucker, 1 Ei
+    • Füllung: 1 kg Magerquark, 200 g Zucker, 3 Eier, 1 Päckchen Vanillepuddingpulver, etwas Zitronensaft
+    Zubereitung:
+    Boden kneten und in eine Springform drücken. Zutaten für das Passwort zusammenrühren, darauf gießen und bei 175 °C ca. 60 Minuten backen.
+    `,
+    image: "res/img/08/08.png",
+    hint: "Passwort Käsekuchen",
+    solutionText: "Ihr müsst bei der Nummer aus dem Brief anrufen!",
+    code: "----" /*5190*/
+  },
+  9: {
+    topic: "Chemie",
+    title: "Eine besodere Verbindung",
+    intro: "Spontan durchs Chemie-Labor gelaufen, nicht richtig aufgepasst und den Papierkorb im Weg übersehen. Gestolpert. Abgefangen. In ein Regal gestürzt. Zack! Bumm! Bang! Und schon ist der ganze Boden voller Scherben. Die Chemikalien jedoch haben sich vermischt und reagieren miteinander. DU musst schnell mit dem PSE prüfen, um was für eine Verbindung und Zahlen es sich handelt, nicht dass sie hoch reaktiv und gefährlich ist! Und danach aufräumen, den ORDUNG muss sein!",
+    question: `Ⓦ Chrom + Stickstoff + Sauerstoff ⟶ Chromnitridoxid |exotherm
+    Ⓑ ?? + ? + ? ⟶ CrNO
+    `,
+    image: "res/img/09/09.png",
+    hintCost: 15,
+    hint: "https://t1p.de/PeriodensystemDerElemente (Ordnungszahlen)",
+    solutionText: "Die Ordnungszahlen der Elemente Chrom (24), Stickstoff (7) und Sauerstoff (8) ergeben die Lösung 2478.",
+    code: "2478"
+  },
+  10: {
+    topic: "Geheim",
+    title: "Ein code'iger Code!",
+    intro: "Inzwischen besteht sogar die Gefahr, dass unsere sichere Fernsprechapparat-Verbindung abgehört wird. Daher müssen wir auf alt bewährte Mittel zurückgreifen. Die Nummer habt ihr ja noch, dann wisst ihr ja wie ihr uns erreichen könnt! [𝐷𝑖𝑒 𝑂𝑟𝑔𝑎𝑛𝑖𝑠𝑎𝑡𝑖𝑜𝑛]",
+    question: "Hört gut zu! (Wenn es ᴘʀᴏʙʟᴇᴍᴇ gibt, holt euch heute ruhig einen Hinweis, heute mal kostenlos!)",
+    image: "res/img/10/10.png",
+    hintCost: 0, // hinweis heute kostenlos
+    hint: `❶ Wenn die Telefonverbindung zu kompliziert ist, könnt ihr auch hier nochmal nachhören: [https://t1p.de/morsecode10]
+    ❷ Ansonsten öffnet einmal das schwarze Kästchen, mit der Nummer 07`,
+    solutionText: "Der Morsecode verrät, der code lautet 6931",
+    code: "6931"
+  },
+  11: {
+    topic: "Geschichte",
+    title: "Vor ewiger Zeit",
+    intro: "Wir machen eine kleine Zeitreise nach Portugal. Eine verherende Schlacht entschied damals über die Unabhängigkeit des ganzen Landes – und heute darüber, ob ihr eure Schokolade bekommt.",
+    question: "Der alte Schlachtplan verrät euch etwas über die Zeit dieses historischen Triumphs.",
+    image: "res/img/11/11.png",
+    hintCost: 40,
+    hint: "Die vier Farbkleckse (Gold – Grün – Lila – Blau) zeigen euch, was ihr zählen müsst: goldene Krone beim Lager, grüne Heeresblöcke in der Mitte, lila X-Markierungen auf der Portugal-Karte und blaue Schilde im großen Wappen.",
+    solutionText: "1 Goldene Krone, 3 Grüne Heere, 8 Lila Kreuze, 5 Blaue Schilde",
+    code: "1385"
+  },
+  12: {
+    topic: "Suche",
+    title: "Unter der Lupe",
+    intro: "Halbzeit! Die Hälfte ist fast geschaft doch es warten danach noch 12 weitere spannende Herausforderungen auf eucht. Aber jetzt erstmal viel Spaß bei dieser!",
+    question: `<img src="res/img/12/1.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/2.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/3.png" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/12/4.png" style="height: 1.5em; vertical-align: middle;">`,
+    image: "",
+    hint: "",
+    solutionText: `Zettel 5 7 2 0`,
+    code: "5720"
+  },
+  13: {
+    topic: "Sudoku",
+    title: "Knifflig",
+    intro: "Heute wartet ein spannendes Sudoku auf euch. Mal sehen ob ihr es lösen könnt!?",
+    question: "ABCD",
+    image: "res/img/13/13.png",
+    hintCost: 0,
+    hint: "Heute gibt es keinen Hinweis",
+    solutionText: "Gelöst stehen an den Stellen A, B, C und D:",
+    code: "8361"
+  }
+}
+
+// Automatischer Platzhalter-Generator für uneingetragene Tage
+// Automatischer Platzhalter nur für Tage, die oben noch nicht eingetragen sind
+for (let tag = 1; tag <= 24; tag++) {
+  if (!RAETSEL_DATA[tag]) {
+    const padded = String(tag).padStart(2, "0");
+    RAETSEL_DATA[tag] = {
+      topic: `Advents-Thema Tag ${tag}`,
+      title: `Rätsel Nummer ${tag}`,
+      intro: `Willkommen bei Türchen Nummer ${tag}! Mach es dir gemütlich und lies dir die Aufgabe genau durch.`,
+      question: `Hier folgt noch deine Rätsel-Aufgabe für den ${tag}. Dezember.`,
+      image: "",
+      hint: `Ein kleiner Tipp für Tag ${tag}: Schau genau hin!`,
+      solutionText: `Der Lösungsweg für Tag ${tag} führt direkt zum Zielcode.`,
+      code: `${padded}${padded}`
+    };
+  }
+}

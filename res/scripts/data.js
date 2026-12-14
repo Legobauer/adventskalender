@@ -195,6 +195,17 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Heute gibt es keinen Hinweis",
     solutionText: "Gelöst stehen an den Stellen A, B, C und D:",
     code: "8361"
+  },
+  14: {
+    topic: "Zählen",
+    title: "Zählen macht Spaß",
+    intro: "Zum Einschlafen kann man Schäfchen zählen, ihr zählt heute Punkte. Und schlaft dabei hoffentlich nicht ein.",
+    question: "Viel Spaß! ( • = 1 )",
+    image: "res/img/14/14.png",
+    hintCost: 30,
+    hint: "Auf der linken Seite vom Baum (bis zur Mitte bei Spalte 45) liegen exakt 244 blaue Punkte – ihr müsst also nur noch rechts zählen.",
+    solutionText: "Blaue Punkte (469) + 2.125 (Rest) = 2.594 Punkte ",
+    code: "2594"
   }
 }
 
