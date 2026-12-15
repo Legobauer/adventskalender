@@ -206,6 +206,17 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Auf der linken Seite vom Baum (bis zur Mitte bei Spalte 45) liegen exakt 244 blaue Punkte – ihr müsst also nur noch rechts zählen.",
     solutionText: "Blaue Punkte (469) + 2.125 (Rest) = 2.594 Punkte ",
     code: "2594"
+  },
+  15: {
+    topic: "Suchen",
+    title: "Such",
+    intro: "Heute mal simpel. viel Spaß!",
+    question: "🖨",
+    image: "",
+    hintCost: 30,
+    hint: "Drucker",
+    solutionText: "Im Drucker",
+    code: "----"
   }
 }
 
