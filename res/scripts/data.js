@@ -217,6 +217,16 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Drucker",
     solutionText: "Im Drucker",
     code: "----"
+  },
+  16: {
+    topic: "Mathe" ,
+    title: "Knifflige Weihnachten 2",
+    intro: "Wir machen weiter mit einer weihnachtlichen Zahlenkette – finde die fehlende Zahl am Ende! Viel Spaß!" ,
+    question: "Start: 12.500 ➔ (- 3.800) ➔ (: 5) ➔ (* 4) ➔ (+ 2.112) = ?" ,
+    image: "" ,
+    hint: "Rechne Schritt für Schritt von links nach rechts – wenn es im Kopf zu schwer wird, hilft der Taschenrechner." ,
+    solutionText: "12.500 - 3.800 = 8.700 | 8.700 : 5 = 1.740 | 1.740 * 4 = 6.960 | 6.960 + 2.112 = 9.072",
+    code: "9072"
   }
 }
 
