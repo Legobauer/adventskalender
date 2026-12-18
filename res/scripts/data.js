@@ -227,6 +227,50 @@ Aufgeben oder verschieben ist keine Option!`,
     hint: "Rechne Schritt für Schritt von links nach rechts – wenn es im Kopf zu schwer wird, hilft der Taschenrechner." ,
     solutionText: "12.500 - 3.800 = 8.700 | 8.700 : 5 = 1.740 | 1.740 * 4 = 6.960 | 6.960 + 2.112 = 9.072",
     code: "9072"
+  },
+  17: {
+    topic: "Logik" ,
+    title: "Ach ja, logisch!",
+    intro: "Heute ist die Logik gefragt, ihr kennt das Spiel. Viel Spaß!" ,
+    question: `Erratet die Zahl
+1 2 3 4	》○ ○
+5 6 7 8	》○ ○
+3 8 1 9	》●
+7 4 2 0	》○ ○
+2 7 5 3 》○ ○ ○ ○` ,
+    image: "res/img/17/17.png" ,
+    hint: "○ = richtige Zahl an falscher Stelle / ● = richtige Zahl an richtiger Stelle" ,
+    solutionText: "Wenn man nach den Regeln der Symbole die falschen Zahlen ausschließen kann kommt man auf den richtigen Code:",
+    code: "3725"
+  },
+  18: {
+    topic: "Geschichte",
+    title: "Mal wieder ɢᴇʜᴇɪᴍ",
+    intro: "Und wir machen mal wieder eine kleine Zeitreise. Diesmal aber nicht nach Portugal sondern ins Land der Pizza und Pasta (nur knappe zweitausen Jahre vorher)",
+    question: "Heute ist die Mission klar. Ihr habt eine wichtige (und streng geheime) Botschaft abgefangen. Allerdings ist sie verschlüsselt - und ihr habt keine Ahnung wie ihr sie läsen könnt!",
+    image: "res/img/18/18.png",
+    hintCost: 30,
+    hint: "Nutzt den Cäsar-Code zum deschiffrieren!",
+    solutionText: `H --(-3)-> E (5)
+G --(-3)-> D (4)
+K --(-3)-> H (8)
+L --(-3)-> I (9)` ,
+    code: 5489
+  },
+  19: {
+    topic: "Informatik",
+    title: "Zwischen Nullen und Einsen",
+    intro: "Gestern Antike, heute Neuzeit. So schnell kann die Zeit vergehen!",
+    question: "11001011110",
+    image: "res/img/19/19.png",
+    hintCost: 30,
+    hint: 
+    `Wie man zählt:
+    128 512 256 128 64 32 16 8 4 2 1
+    1   1   0   0   1  0  1  1 1 1 0
+    `,
+    solutionText: "In Binär ergibt sich folgender Code:",
+    code: "1630"
   }
 }
 
