@@ -275,7 +275,7 @@ L --(-3)-> I (9)` ,
   20: {
     topic: "Technik",
     title: "𝐄𝐑𝐑_𝐈𝐍𝐓𝐄𝐑𝐍𝐄𝐓_𝐃𝐈𝐒𝐂𝐎𝐍𝐍𝐄𝐂𝐓𝐄𝐃",
-    intro: "Heute wäre das Rätsel einfach, wenn ihr doch einfach ein anderes Internet hättet.",
+    intro: "Heute wäre das Rätsel leicht, wenn ihr doch einfach ein anderes Internet hättet.",
     question: "🛜",
     image: "res/img/20/20.png",
     hintCost: 30,
@@ -288,10 +288,12 @@ L --(-3)-> I (9)` ,
     title: "Holz",
     intro: "Heute müsst ihr mal wieder auf die Suche gehen. Diesmal sucht ihr Farben.",
     question: `Wo im Haus findet ihr bunte Zahlen?
-<img src="res/img/21/1.jpg" style="height: 1.5em; vertical-align: middle;"> 
-<img src="res/img/21/2.jpg" style="height: 1.5em; vertical-align: middle;"> 
-<img src="res/img/21/3.jpg" style="height: 1.5em; vertical-align: middle;"> 
-<img src="res/img/21/4.jpg" style="height: 1.5em; vertical-align: middle;">`,
+<div style="display: flex; align-items: center; gap: 10px;">
+  <img src="res/img/21/1.jpg" style="height: 3em;"> 
+  <img src="res/img/21/2.jpg" style="height: 3em;"> 
+  <img src="res/img/21/3.jpg" style="height: 3em;"> 
+  <img src="res/img/21/4.jpg" style="height: 3em;">
+</div>`,
     image: "",
     hintCost: 30,
     hint: "Sucht in Piets Zimmer",
