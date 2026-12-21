@@ -271,10 +271,36 @@ L --(-3)-> I (9)` ,
     `,
     solutionText: "In Binär ergibt sich folgender Code:",
     code: "1630"
+  },
+  20: {
+    topic: "Technik",
+    title: "𝐄𝐑𝐑_𝐈𝐍𝐓𝐄𝐑𝐍𝐄𝐓_𝐃𝐈𝐒𝐂𝐎𝐍𝐍𝐄𝐂𝐓𝐄𝐃",
+    intro: "Heute wäre das Rätsel einfach, wenn ihr doch einfach ein anderes Internet hättet.",
+    question: "🛜",
+    image: "res/img/20/20.png",
+    hintCost: 30,
+    hint: "Guck mal nach dem WLAN",
+    solutionText: "Wenn ihr die WLAN-Einstellungen öffnet seht ihr einen Hotspot mit dem Code im Namen.",
+    code: "7954"
+  },
+  21: {
+    topic: "Suche",
+    title: "Holz",
+    intro: "Heute müsst ihr mal wieder auf die Suche gehen. Diesmal sucht ihr Farben.",
+    question: `Wo im Haus findet ihr bunte Zahlen?
+<img src="res/img/21/1.jpg" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/21/2.jpg" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/21/3.jpg" style="height: 1.5em; vertical-align: middle;"> 
+<img src="res/img/21/4.jpg" style="height: 1.5em; vertical-align: middle;">`,
+    image: "",
+    hintCost: 30,
+    hint: "Sucht in Piets Zimmer",
+    solutionText: "Vergleicht mal die Farben mit dem Mobile in Piets Zimmer.",
+    code: "4208"
   }
 }
 
-// Automatischer Platzhalter-Generator für uneingetragene Tage
+// Automatischer Platzhalter-Generator für uneingetragene Tage 
 // Automatischer Platzhalter nur für Tage, die oben noch nicht eingetragen sind
 for (let tag = 1; tag <= 24; tag++) {
   if (!RAETSEL_DATA[tag]) {
