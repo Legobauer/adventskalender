@@ -299,7 +299,60 @@ L --(-3)-> I (9)` ,
     hint: "Sucht in Piets Zimmer",
     solutionText: "Vergleicht mal die Farben mit dem Mobile in Piets Zimmer.",
     code: "4208"
-  }
+  },
+  22: {
+    topic: "Film",
+    title: "Serienmarathon",
+    intro: `Noch 2 Tage bis Heilig Abend, was da noch für Rätsel auf euch warten...
+    Aber jetzt erstmal zur heutigen Challenge. Schafft ihr es alle Filme und Serien zu erraten und den richtigen Moment abzupassen um auf den Code zu kommen?
+    Viel Spaß!`,
+    question: `
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+
+      <!-- Zeile 1 -->
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="res/img/22/film/1.png" alt="Bild 1" style="width: 80px; height: auto;">
+        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:05:54</div>
+        <img src="res/img/22/obj/1_1.png" alt="Bild 2" style="width: 80px; height: auto;">
+      </div>
+
+      <!-- Zeile 2 -->
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="res/img/22/film/2.png" alt="Bild 3" style="width: 80px; height: auto;">
+        <span>S3F7</span>
+        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:05:03</div>
+        <img src="res/img/22/obj/2_1.png" alt="Bild 4" style="width: 80px; height: auto;">
+      </div>
+
+      <!-- Zeile 3 -->
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="res/img/22/film/3.png" alt="Bild 5" style="width: 80px; height: auto;">
+        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:02:29</div>
+        <img src="res/img/22/obj/3_1.png" alt="Bild 6" style="width: 80px; height: auto;">
+      </div>
+
+      <!-- Zeile 4 -->
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="res/img/22/film/4.png" alt="Bild 7" style="width: 80px; height: auto;">
+        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:52:20</div>
+        <img src="res/img/22/obj/4_1.png" alt="Bild 8" style="width: 80px; height: auto;">
+      </div>
+    </div>
+    `,
+    image: "res/img/22/22.png",
+    hintCost: 70,
+    hint: 
+    `
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="res/img/22/hint/1_9.png" style="height: 3em;"> 
+      <img src="res/img/22/hint/2_8.png" style="height: 3em;"> 
+      <img src="res/img/22/hint/3_1.png" style="height: 3em;"> 
+      <img src="res/img/22/hint/4_6.png" style="height: 3em;">
+    </div>
+    `,
+    solutionText: "Im Drucker",
+    code: "----"
+  },
 }
 
 // Automatischer Platzhalter-Generator für uneingetragene Tage 
