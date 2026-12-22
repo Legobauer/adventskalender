@@ -467,7 +467,7 @@ function initSubpage() {
     }
 
     // Hinweis- & Lösungs-Texte vorbereiten
-    document.getElementById("hint-text").textContent = data.hint;
+    document.getElementById("hint-text").innerHTML = data.hint;
     document.getElementById("solution-text").textContent = data.solutionText;
     document.getElementById("solution-code").textContent = data.code;
 
