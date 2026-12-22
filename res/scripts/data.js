@@ -312,19 +312,19 @@ L --(-3)-> I (9)` ,
         <!-- Zeile 1 -->
         <div style="display: flex; align-items: center; gap: 15px;">
           <img src="res/img/22/film/1.png" alt="Bild 1" style="width: 80px; height: auto;">
-          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:05:54</div>
-          <img src="res/img/22/obj/1_1.png" alt="Bild 2" style="width: auto; height: 70px;">
+          <div style="border: 1px solid #333; padding: 6px 10px; border-radius: 4px;">01:05:54</div>
+          <img src="res/img/22/obj/1_1.png" alt="Bild 2" style="width: auto; height: 50px;">
         </div>
 
         <!-- Zeile 2 -->
         <div style="display: flex; align-items: center; gap: 15px;">
           <img src="res/img/22/film/2.png" alt="Bild 3" style="width: 80px; height: auto;">
-          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:05:03</div>
-          <img src="res/img/22/obj/2_1.png" alt="Bild 4" style="width: auto; height: 70px;">
+          <div style="border: 1px solid #333; padding: 6px 10px; border-radius: 4px;">00:05:03</div>
+          <img src="res/img/22/obj/2_1.png" alt="Bild 4" style="width: auto; height: 60px;">
           
           <!-- NUR DIESES EINE BILD IST KLICKBAR -->
-          <a href="res/img/22/s3f7.png" target="_blank" rel="noopener noreferrer" style="position: relative; display: inline-flex; width: fit-content; height: fit-content; border: 2px solid #0078d4; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.18); text-decoration: none; flex-shrink: 0;">
-            <img src="res/img/22/s3f7.png" alt="Folge" style="width: auto; height: 70px; display: block; margin: 0;">
+          <a href="res/img/22/aurebesh.png" target="_blank" rel="noopener noreferrer" style="position: relative; display: inline-flex; width: fit-content; height: fit-content; border: 2px solid #0078d4; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.18); text-decoration: none; flex-shrink: 0;">
+            <img src="res/img/22/s3f7.png" alt="Folge" style="width: 100px; height: auto; display: block; margin: 0;">
             <span style="position: absolute; bottom: 0; right: 0; background: rgba(0, 120, 212, 0.92); color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; border-top-left-radius: 5px;">🔍</span>
           </a>
         </div>
@@ -332,15 +332,15 @@ L --(-3)-> I (9)` ,
         <!-- Zeile 3 -->
         <div style="display: flex; align-items: center; gap: 15px;">
           <img src="res/img/22/film/3.png" alt="Bild 5" style="width: 80px; height: auto;">
-          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:02:29</div>
-          <img src="res/img/22/obj/3_1.png" alt="Bild 6" style="width: auto; height: 70px;">
+          <div style="border: 1px solid #333; padding: 6px 10px; border-radius: 4px;">00:02:29</div>
+          <img src="res/img/22/obj/3_1.png" alt="Bild 6" style="width: 100px; height: auto;">
         </div>
 
         <!-- Zeile 4 -->
         <div style="display: flex; align-items: center; gap: 15px;">
           <img src="res/img/22/film/4.png" alt="Bild 7" style="width: 80px; height: auto;">
-          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:52:20</div>
-          <img src="res/img/22/obj/4_1.png" alt="Bild 8" style="width: auto; height: 70px;">
+          <div style="border: 1px solid #333; padding: 6px 10px; border-radius: 4px;">01:52:20</div>
+          <img src="res/img/22/obj/4_1.png" alt="Bild 8" style="width: 100px; height: auto;">
         </div>
 
       </div>
@@ -352,14 +352,16 @@ L --(-3)-> I (9)` ,
     <div style="display: flex; align-items: center; gap: 10px;">
       <img src="res/img/22/hint/1_9.png" style="height: 3em;"> 
       <img src="res/img/22/hint/2_8.png" style="height: 3em;"> 
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
       <img src="res/img/22/hint/3_1.png" style="height: 3em;"> 
       <img src="res/img/22/hint/4_6.png" style="height: 3em;">
     </div>
     `,
-    solutionText: `9 Avengers mit Zeitreisehandschuh (oder habt ihr Rocket übersehen?),
-    8 Imperiale Angehörige des Schatten-Rates als Hologramme
-    1 Imperiale Klasse-I-Sternzerstörer, die "Devistator"
-    6 original Anvengers, zusammen als Team`,
+    solutionText: `○ 9 Avengers mit Zeitreisehandschuh (oder habt ihr Rocket übersehen?),
+    ○ 8 Imperiale Angehörige des Schatten-Rates als Hologramme
+    ○ 1 Imperiale Klasse-I-Sternzerstörer, die "Devistator"
+    ○ 6 original Anvengers, zusammen als Team`,
     code: "9816"
   },
 }
