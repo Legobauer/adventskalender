@@ -307,74 +307,43 @@ L --(-3)-> I (9)` ,
     Aber jetzt erstmal zur heutigen Challenge. Schafft ihr es alle Filme und Serien zu erraten und den richtigen Moment abzupassen um auf den Code zu kommen?
     Viel Spaß!`,
     question: `
-    <div style="display: flex; flex-direction: column; gap: 15px;">
+      <div style="display: flex; flex-direction: column; gap: 15px;">
 
-      <!-- Zeile 1 -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <a href="res/img/22/film/1.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/film/1.png" alt="Bild 1" style="width: 75px; height: auto; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
+        <!-- Zeile 1 -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="res/img/22/film/1.png" alt="Bild 1" style="width: 80px; height: auto;">
+          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:05:54</div>
+          <img src="res/img/22/obj/1_1.png" alt="Bild 2" style="width: auto; height: 70px;">
+        </div>
 
-        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px; font-weight: bold;">01:05:54</div>
+        <!-- Zeile 2 -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="res/img/22/film/2.png" alt="Bild 3" style="width: 80px; height: auto;">
+          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:05:03</div>
+          <img src="res/img/22/obj/2_1.png" alt="Bild 4" style="width: auto; height: 70px;">
+          
+          <!-- NUR DIESES EINE BILD IST KLICKBAR -->
+          <a href="res/img/22/s3f7.png" target="_blank" rel="noopener noreferrer" style="position: relative; display: inline-flex; width: fit-content; height: fit-content; border: 2px solid #0078d4; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.18); text-decoration: none; flex-shrink: 0;">
+            <img src="res/img/22/s3f7.png" alt="Folge" style="width: auto; height: 70px; display: block; margin: 0;">
+            <span style="position: absolute; bottom: 0; right: 0; background: rgba(0, 120, 212, 0.92); color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; border-top-left-radius: 5px;">🔍</span>
+          </a>
+        </div>
 
-        <a href="res/img/22/obj/1_1.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/obj/1_1.png" alt="Bild 2" style="width: auto; height: 65px; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
+        <!-- Zeile 3 -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="res/img/22/film/3.png" alt="Bild 5" style="width: 80px; height: auto;">
+          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">00:02:29</div>
+          <img src="res/img/22/obj/3_1.png" alt="Bild 6" style="width: auto; height: 70px;">
+        </div>
+
+        <!-- Zeile 4 -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="res/img/22/film/4.png" alt="Bild 7" style="width: 80px; height: auto;">
+          <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px;">01:52:20</div>
+          <img src="res/img/22/obj/4_1.png" alt="Bild 8" style="width: auto; height: 70px;">
+        </div>
+
       </div>
-
-      <!-- Zeile 2 -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <a href="res/img/22/film/2.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/film/2.png" alt="Bild 3" style="width: 75px; height: auto; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-
-        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px; font-weight: bold;">00:05:03</div>
-
-        <a href="res/img/22/obj/2_1.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/obj/2_1.png" alt="Bild 4" style="width: auto; height: 65px; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-
-        <a href="res/img/22/aurebesh.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/s3f7.png" alt="Folge" style="width: auto; height: 65px; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-      </div>
-
-      <!-- Zeile 3 -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <a href="res/img/22/film/3.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/film/3.png" alt="Bild 5" style="width: 75px; height: auto; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-
-        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px; font-weight: bold;">00:02:29</div>
-
-        <a href="res/img/22/obj/3_1.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/obj/3_1.png" alt="Bild 6" style="width: auto; height: 65px; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-      </div>
-
-      <!-- Zeile 4 -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <a href="res/img/22/film/4.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/film/4.png" alt="Bild 7" style="width: 75px; height: auto; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-
-        <div style="border: 1px solid #333; padding: 8px 12px; border-radius: 4px; font-weight: bold;">01:52:20</div>
-
-        <a href="res/img/22/obj/4_1.png" target="_blank" rel="noopener noreferrer" ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'" style="position: relative; display: inline-block; border: 2px solid #0078d4; border-radius: 8px; padding: 3px; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: transform 0.1s; text-decoration: none;">
-          <img src="res/img/22/obj/4_1.png" alt="Bild 8" style="width: auto; height: 65px; display: block; border-radius: 4px;">
-          <span style="position: absolute; bottom: -6px; right: -6px; background: #0078d4; color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔍</span>
-        </a>
-      </div>
-
-    </div>
     `,
     image: "res/img/22/22.png",
     hintCost: 70,
