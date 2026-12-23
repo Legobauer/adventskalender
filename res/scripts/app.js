@@ -501,7 +501,7 @@ function initSubpage() {
         let possiblePoints = CONFIG.pointsBase;
 
         if (dayState.hintUsed) {
-            possiblePoints -= currentHintCost;
+        possiblePoints -= getMultiHintSpent();
         }
 
         if (dayState.solutionUsed) {
@@ -521,9 +521,98 @@ function initSubpage() {
         }
     }
 
+
+    function getMultiHintSpent() {
+        if (!data.multiImageHint || !Array.isArray(dayState.unlockedLevels)) return 0;
+        const costs = data.multiImageHint.costs;
+        let sum = 0;
+        dayState.unlockedLevels.forEach(lvl => {
+            for (let i = 0; i < lvl; i++) sum += (costs[i] || 0);
+        });
+        return sum;
+    }
+
+
     refreshSubpageUI();
 
     // Button: Hinweis anzeigen
+    // --- SPEZIAL-MODUS: MEHRSTUFIGE BILD-HINWEISE (z. B. Tag 23) ---
+    if (data.multiImageHint) {
+        // Normalen Hinweis-Button & Box ausblenden
+        hintBtn.style.display = "none";
+        hintBox.style.display = "none";
+
+        // Array im Spielstand anlegen, das speichert, wie viele Zusatzbilder pro Ort (0..3) frei sind
+        if (!Array.isArray(dayState.unlockedLevels)) {
+            dayState.unlockedLevels = new Array(0, 0, 0, 0);
+        }
+
+        const customContainer = document.createElement("div");
+        customContainer.className = "multi-hint-grid";
+        customContainer.style.cssText = "display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 16px;";
+        hintBtn.parentNode.insertBefore(customContainer, hintBtn);
+
+        const stepCosts = data.multiImageHint.costs; // [10, 15, 20]
+
+        function renderMultiImageHint() {
+            customContainer.innerHTML = "";
+
+            data.multiImageHint.spots.forEach((spot, spotIdx) => {
+                const level = dayState.unlockedLevels[spotIdx] || 0; // 0 = nur Startbild, 1 = +1 Bild, etc.
+                const card = document.createElement("div");
+                card.style.cssText = "background: #faf6f0; border: 1px solid #e6dfd5; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; text-align: center;";
+
+                let html = `<strong>Ort ${spotIdx + 1}</strong>`;
+
+                // Alle bisher freigeschalteten Bilder (0 bis level) anzeigen
+                for (let i = 0; i <= level; i++) {
+                    if (spot.images[i]) {
+                        html += `
+                          <a href="${spot.images[i]}" target="_blank" title="Zum Vergrößern klicken">
+                            <img src="${spot.images[i]}" style="width: 100%; border-radius: 8px; border: 1px solid #ddd; display: block;">
+                          </a>`;
+                    }
+                }
+
+                // Button für die nächste Zoom-Stufe, falls noch nicht alle 3 Zusatzbilder frei sind
+                if (level < stepCosts.length && !dayState.completed) {
+                    const nextCost = stepCosts[level];
+                    html += `<button type="button" class="btn-secondary unlock-spot-btn" data-spot="${spotIdx}" style="font-size: 0.82rem; padding: 8px; text-align: center;">
+                               🔍 Bild ${level + 2} (-${nextCost} Taler)
+                             </button>`;
+                } else {
+                    html += `<span style="font-size: 0.78rem; color: #6b5e54;">Alle Bilder frei</span>`;
+                }
+
+                card.innerHTML = html;
+                customContainer.appendChild(card);
+            });
+
+            // Klick-Events für die Freischalt-Buttons
+            customContainer.querySelectorAll(".unlock-spot-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const idx = parseInt(btn.dataset.spot, 10);
+                    const lvl = dayState.unlockedLevels[idx] || 0;
+                    const cost = stepCosts[lvl];
+
+                    if (!confirm(`Möchtest du für Ort ${idx + 1} ein weiteres Hinweis-Bild freischalten? Das kostet ${cost} Taler.`)) {
+                        return;
+                    }
+
+                    dayState.unlockedLevels[idx] = lvl + 1;
+                    renderMultiImageHint();
+                    refreshSubpageUI();
+
+                    setLoading(true);
+                    await saveStateToGist();
+                    setLoading(false);
+                });
+            });
+        }
+
+        renderMultiImageHint();
+    } 
+    
     hintBtn.addEventListener("click", async () => {
         if (dayState.hintUsed || dayState.completed) return;
 
@@ -571,7 +660,7 @@ function initSubpage() {
         let earned = CONFIG.pointsBase;
 
         if (dayState.hintUsed) {
-            earned -= currentHintCost;
+            earned -= getMultiHintSpent();
         }
 
         if (dayState.solutionUsed) {

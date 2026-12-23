@@ -364,6 +364,28 @@ L --(-3)-> I (9)` ,
     ○ 6 original Anvengers, zusammen als Team`,
     code: "9816"
   },
+  23: {
+    topic: "Schatzsuche",
+    title: "Ein letztes Mal nach draußen",
+    intro: "Zieht euch warm an, heute geht es ein letztes mal raus (vielleicht)! Doch zuerst, könnt ihr erahnen, um welche Orte es hier geht? Falls es euch zu schwierig ist, könnt ihr euch jederzeit einen Hinweis holen.",
+    question: "Findet ihr die Orte?",
+    image: "",
+    multiImageHint: {
+      costs: new Array(10, 15, 20), // Stufe 1 = 10 Taler, Stufe 2 = 15 Taler, Stufe 3 = 20 Taler
+      spots: [
+        { images: ["res/img/23/1_1.png", "res/img/23/1_2.png", "res/img/23/1_3.png", "res/img/23/1_4.png"] },
+        { images: ["res/img/23/2_1.png", "res/img/23/2_2.png", "res/img/23/2_3.png", "res/img/23/2_4.png"] },
+        { images: ["res/img/23/3_1.png", "res/img/23/3_2.png", "res/img/23/3_3.png", "res/img/23/3_4.png"] },
+        { images: ["res/img/23/4_1.png", "res/img/23/4_2.png", "res/img/23/4_3.png", "res/img/23/4_4.png"] }
+      ]
+    },
+    hint: "",
+    solutionText: `Zeitungskasten: 3 Münzen
+    Seat-Scheibenwischer: 5 Münzen
+    Strom-Loch: 6 Münzen
+    Schaukelgerüst: 7 Münzen`,
+    code: "3567"
+  },
 }
 
 // Automatischer Platzhalter-Generator für uneingetragene Tage 
