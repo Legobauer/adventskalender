@@ -696,31 +696,194 @@ function showSuccessModal(earned, hintUsed, solutionUsed) {
     const msgEl = document.getElementById("success-message");
     const backBtn = document.getElementById("success-back-btn");
 
-    if (!hintUsed && !solutionUsed) {
+    const params = new URLSearchParams(window.location.search);
+    const tag = parseInt(params.get("tag"), 10);
+
+    // Spezielles Finale-Pop-up mit Glücksrad-Animation, Sound & Konfetti am 24. Dezember
+    if (tag === 24) {
+        const finalTaler = appState.taler;
+        const earnedChocolates = Math.round(finalTaler / 100);
+        const devChocolates = Math.max(0, 24 - earnedChocolates);
+
+        titleEl.textContent = "Finale Abrechnung... 🎰";
+        backBtn.style.visibility = "hidden"; // Erst einblenden, wenn das Glücksrad steht
+
+        msgEl.innerHTML = `
+            <div style="margin: 12px 0; padding: 16px; background: #fcf6e6; border: 2px solid #d4a038; border-radius: 16px;">
+                <div style="font-size: 0.85rem; color: #7c5812; font-weight: 600;">EUER GESAMTSTAND</div>
+                <div id="roulette-counter" style="font-size: 2.6rem; font-weight: 800; color: #1f4e3d; font-family: monospace; line-height: 1.2;">0</div>
+                <div style="font-size: 0.85rem; color: #6b5e54;">von 2.400 Talern</div>
+            </div>
+            <div id="finale-reward-box" style="opacity: 0; transform: translateY(10px); transition: all 0.5s ease;">
+                <p style="margin-bottom: 8px;">(Wechselkurs: 100 Taler = 1 Schokokugel)</p>
+                <p style="font-size: 1.1rem; margin-bottom: 6px;">🎁 <strong>Eure Belohnung: ${earnedChocolates} Schokokugeln</strong></p>
+                <p style="font-size: 0.9rem; color: #6b5e54; margin-bottom: 12px;">🛠️ <em>Entwickler-Gebühr für Hinweise: ${devChocolates} Schokokugeln</em></p>
+                <p><strong>Holt euch jetzt eure verdiente Belohnung! Sie wartet auf euch {letztes Rätsel} hier: [📟🛜]</strong></p>
+            </div>
+        `;
+
+        modal.classList.add("active");
+        runFinaleRoulette(finalTaler, titleEl, backBtn);
+
+    } else if (!hintUsed && !solutionUsed && earned === CONFIG.pointsBase) {
         titleEl.textContent = "Meisterleistung! 🎉";
-
-        msgEl.innerHTML =
-            `Super, du hast die Aufgabe komplett ohne Hilfe gelöst und dir volle <strong>${earned} Taler</strong> verdient!`;
-
-    } else if (!solutionUsed) {
+        msgEl.innerHTML = `Super, du hast die Aufgabe komplett ohne Hilfe gelöst und dir volle <strong>${earned} Taler</strong> verdient!`;
+        modal.classList.add("active");
+    } else if (!solutionUsed && earned > 0) {
         titleEl.textContent = "Stark geknobelt! ✨";
-
-        msgEl.innerHTML =
-            `Du hast das Rätsel mit einem kleinen Hinweis geknackt und dir immerhin <strong>${earned} Taler</strong> gesichert!`;
-
+        msgEl.innerHTML = `Du hast das Rätsel mit etwas Hilfe geknackt und dir immerhin <strong>${earned} Taler</strong> gesichert!`;
+        modal.classList.add("active");
     } else {
         titleEl.textContent = "Türchen gemeistert! 🎄";
-
-        msgEl.textContent =
-            "Kein Problem, manche Rätsel sind knifflig! Du hast den Code für deinen Kalender und morgen gibt es wieder volle 100 Taler zu holen.";
+        msgEl.textContent = "Kein Problem, manche Rätsel sind knifflig! Du hast den Code für deinen Kalender und morgen gibt es wieder volle 100 Taler zu holen.";
+        modal.classList.add("active");
     }
-
-    modal.classList.add("active");
 
     backBtn.addEventListener("click", () => {
         window.location.href = "../index.html";
     });
 }
+
+// ----------------------------------------------------------------------------
+// GLÜCKSRAD-ZÄHLER, SYNTHESIZER-SOUND & KONFETTI FÜR TAG 24
+// ----------------------------------------------------------------------------
+function runFinaleRoulette(targetScore, titleEl, backBtn) {
+    const counterEl = document.getElementById("roulette-counter");
+    const rewardBox = document.getElementById("finale-reward-box");
+
+    // Web Audio API (funktioniert direkt nach dem Klick auf "Abschließen")
+    let audioCtx = null;
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+    } catch (e) {}
+
+    function playTickSound(progress) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        // Tonhöhe steigt leicht gegen Ende an
+        osc.frequency.setValueAtTime(320 + progress * 280, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+    }
+
+    function playFanfareSound() {
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+        notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            const startTime = audioCtx.currentTime + idx * 0.11;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(0.12, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 0.55);
+        });
+    }
+
+    const duration = 3200; // 3,2 Sekunden Spannungsbogen
+    const startTime = performance.now();
+    let lastTickStep = -1;
+
+    function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Ease-Out-Quint Kurve: rast erst los und bremst wie ein Glücksrad stark ab
+        const eased = 1 - Math.pow(1 - progress, 5);
+        const currentVal = Math.round(eased * targetScore);
+
+        if (counterEl) counterEl.textContent = currentVal;
+
+        // Alle 35 Taler (oder bei jedem finalen Einzelschritt) ein Klick-Geräusch
+        const tickStep = Math.floor(currentVal / 35);
+        if (tickStep !== lastTickStep && currentVal > 0) {
+            playTickSound(progress);
+            lastTickStep = tickStep;
+        }
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+        } else {
+            if (counterEl) {
+                counterEl.textContent = targetScore;
+                counterEl.style.color = "#a62626";
+            }
+            titleEl.textContent = "Frohe Weihnachten! 🎅🍫";
+            playFanfareSound();
+            launchConfetti();
+
+            if (rewardBox) {
+                rewardBox.style.opacity = "1";
+                rewardBox.style.transform = "translateY(0)";
+            }
+            if (backBtn) backBtn.style.visibility = "visible";
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+function launchConfetti() {
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999;";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#d4a038", "#a62626", "#1f4e3d", "#2d6a4f", "#f4d35e", "#ee6c4d"];
+    const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2.5,
+        speedX: Math.random() * 2 - 1,
+        rot: Math.random() * 360,
+        rotSpeed: Math.random() * 6 - 3
+    }));
+
+    let frame = 0;
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rot += p.rotSpeed;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+        });
+
+        frame++;
+        if (frame < 260) {
+            requestAnimationFrame(draw);
+        } else {
+            canvas.remove();
+        }
+    }
+
+    requestAnimationFrame(draw);
+}
+
+
 
 // ----------------------------------------------------------------------------
 // 7. HELFER (LADE-ANZEIGE & TOAST-BENACHRICHTIGUNGEN)
